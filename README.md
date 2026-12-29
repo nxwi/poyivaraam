@@ -2,7 +2,7 @@
 
 **Come Solo · Leave with Friends**
 
-A curated small-group travel community website for adults (18–38), featuring upcoming group trips, past trip photo memories with a lightbox viewer, an interactive trip vibe matcher, and a booking request modal.
+A curated small-group travel and coffee meet community website in Oman for solo travelers, friends, and families of all ages, featuring upcoming events, recent program photos with a lightbox viewer, an interactive trip vibe matcher, and a booking request modal.
 
 ## Features
 

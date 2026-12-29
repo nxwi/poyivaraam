@@ -189,7 +189,7 @@ const VIBE_QUESTIONS = [
   {
     question: "Who would you like to travel or meet with?",
     options: [
-      { label: "Mixed group of solo travelers (18–38)", tag: "mixed" },
+      { label: "Mixed group (solo travelers, friends & families — all ages)", tag: "mixed" },
       { label: "Women-only mountain camp edition", tag: "women" }
     ]
   }
