@@ -429,14 +429,13 @@ button {
   overflow: hidden;
   box-shadow: var(--shadow-md);
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.85fr 1.15fr;
   align-items: stretch;
 }
 
 .upcoming-posters {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  grid-template-columns: 1fr;
   background: var(--bg-ink);
 }
 

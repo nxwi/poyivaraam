@@ -9,9 +9,6 @@ const UPCOMING_EVENT = {
   price: "10 OMR",
   poster: "assets/new-year-night-poster.jpg",
   posterAlt: "Poyivaraam New Year Night 2027 official event poster",
-  inclusionsPoster: "assets/new-year-night-inclusions.jpg",
-  inclusionsAlt:
-    "New Year Night 2027 inclusions: Music Night, Dinner, Games, Pool, Surprise Programs, Gifts, Refreshments Areas",
   description:
     "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together.",
   inclusions: [
@@ -44,7 +41,6 @@ function renderUpcomingEvent() {
     <article class="upcoming-card">
       <div class="upcoming-posters">
         <img src="${UPCOMING_EVENT.poster}" alt="${UPCOMING_EVENT.posterAlt}" loading="lazy" />
-        <img src="${UPCOMING_EVENT.inclusionsPoster}" alt="${UPCOMING_EVENT.inclusionsAlt}" loading="lazy" />
       </div>
       <div class="upcoming-body">
         <div class="upcoming-meta">
