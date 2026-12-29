@@ -24,7 +24,7 @@ const UPCOMING_EVENT = {
     "Campfire"
   ],
   whatsappUrl:
-    "https://wa.me/96871284722?text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20book%20New%20Year%20Night%202027%20at%20Barka%20Sawadi!"
+    "https://api.whatsapp.com/send?phone=96871284722&text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20book%20New%20Year%20Night%202027%20at%20Barka%20Sawadi!"
 };
 
 const PAST_PHOTOS = [
