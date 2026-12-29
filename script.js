@@ -8,17 +8,19 @@ const UPCOMING_EVENTS = [
     title: "Poyivaraam – New Year Night 2027",
     category: "beach",
     categoryLabel: "Beach & Overnight",
-    date: "Dec 31, 2026",
+    date: "31 December 2026",
     duration: "Overnight",
     frequency: "Barka Sawadi",
     price: "10 OMR",
     seatsLeft: 8,
     lowSeats: true,
-    image: "assets/past-qantab-beach.jpg",
-    imageAlt: "Poyivaraam beach camp with glowing tents and campfire by the sea in Oman",
+    image: "assets/new-year-night-poster.jpg",
+    imageAlt: "Poyivaraam New Year Night 2027 official event poster",
+    inclusionsImage: "assets/new-year-night-inclusions.jpg",
+    inclusionsAlt: "New Year Night 2027 inclusions: Music Night, Dinner, Games, Pool, Surprise Programs, Gifts, Refreshments Areas",
     description:
-      "Welcome 2027 with strangers who become friends—music night, delicious dinner, fun games, pool activities, surprise gifts & campfire.",
-    highlights: ["Music & Dinner", "Pool & Games", "Campfire"]
+      "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together at Barka Sawadi.",
+    highlights: ["Music Night", "Delicious Dinner", "Fun Games", "Pool Activities", "Surprise Gifts", "Refreshments", "Campfire"]
   }
 ];
 
@@ -151,12 +153,19 @@ function renderEvents(filter = "all") {
       ? UPCOMING_EVENTS
       : UPCOMING_EVENTS.filter((ev) => ev.category === filter);
 
+  eventsGrid.classList.toggle("single-event", filtered.length === 1);
+
   eventsGrid.innerHTML = filtered
     .map(
       (ev) => `
-      <article class="event-card" data-category="${ev.category}">
-        <div class="event-card-media">
+      <article class="event-card ${filtered.length === 1 ? "event-card-featured" : ""}" data-category="${ev.category}">
+        <div class="event-card-media ${ev.inclusionsImage ? "dual-posters" : ""}">
           <img src="${ev.image}" alt="${ev.imageAlt}" loading="lazy" />
+          ${
+            ev.inclusionsImage
+              ? `<img src="${ev.inclusionsImage}" alt="${ev.inclusionsAlt}" loading="lazy" />`
+              : ""
+          }
           <div class="event-badges">
             <span class="event-category-tag">${ev.categoryLabel}</span>
             <span class="event-seats-tag ${ev.lowSeats ? "low" : ""}">${ev.seatsLeft} slots left</span>

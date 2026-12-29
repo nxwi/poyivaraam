@@ -553,6 +553,38 @@ button {
   gap: 1.75rem;
 }
 
+.events-grid.single-event {
+  grid-template-columns: 1fr;
+}
+
+.event-card-featured {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+}
+
+.event-card-featured .event-card-media.dual-posters {
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--bg-ink);
+}
+
+.event-card-featured .event-card-media.dual-posters img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.event-card-featured .event-card-body {
+  padding: 2.25rem;
+  justify-content: center;
+}
+
+.event-card-featured .event-title {
+  font-size: 1.85rem;
+}
+
 .event-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -1279,7 +1311,8 @@ button {
   .about-layout,
   .matcher-box,
   .faq-layout,
-  .newsletter-box {
+  .newsletter-box,
+  .event-card-featured {
     grid-template-columns: 1fr;
   }
 
