@@ -4,10 +4,9 @@
 
 Official website for **Poyivaraam** (`@poyivaraam.com_` · CR NO: 1609915) — a community in Oman for coffee meets, beach nights, desert camps, and group travel open to solo travelers, friends, and families of all ages.
 
-## Live Sites
+## Live Site
 
-- **Production (`main`)**: https://nxwi.github.io/poyivaraam/
-- **Preview (`dev`)**: https://nxwi.github.io/poyivaraam/dev/
+- https://nxwi.github.io/poyivaraam/
 
 ## Features
 
