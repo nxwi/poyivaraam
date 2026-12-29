@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poyivaraam — Travel with Strangers, Leave with Friends</title>
+  <meta name="description" content="Curated small-group trips for solo travelers and young adults (18–38). Explore upcoming weekend getaways, snow treks, beach escapes, and past trip memories with Poyivaraam." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%23FF5A36' stroke-width='2'/%3E%3Cpath d='M15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5L15.5 8.5Z' fill='%23FF5A36'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo" aria-label="Poyivaraam Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+            <path d="M15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5L15.5 8.5Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">poyivaraam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#events" class="nav-link">Upcoming Events</a>
+        <a href="#photos" class="nav-link">Past Photos</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">Who We Are</a>
+        <a href="#faqs" class="nav-link">FAQs</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="header-book-btn" data-open-booking="">
+          Join a Trip
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#events" class="mobile-nav-link">Upcoming Events</a>
+      <a href="#photos" class="mobile-nav-link">Past Photos</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      <a href="#about" class="mobile-nav-link">Who We Are</a>
+      <a href="#faqs" class="mobile-nav-link">FAQs</a>
+      <button type="button" class="btn btn-primary mobile-nav-cta" data-open-booking="">Join a Trip</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Come Solo · Leave with Friends</p>
+          <h1 class="hero-title">
+            Travel with strangers.<br />
+            <em>Come back</em> with your people.
+          </h1>
+          <p class="hero-subtitle">
+            Curated small-group trips for solo travelers, young professionals, and curious minds aged 18–38. Groups of 8–15 people. No scripted tours, no family packages—just raw, authentic adventures built for real connection.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#events" class="btn btn-primary" id="hero-explore-btn">Explore Upcoming Trips</a>
+            <a href="#photos" class="btn btn-secondary" id="hero-photos-btn">See Past Photos</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Community statistics">
+            <div class="stat-item">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Travelers joined</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Trips completed</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number">18–38</span>
+              <span class="stat-label">Adults only</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img
+              src="assets/hero-group-trip.jpg"
+              alt="Young solo travelers laughing together at a misty mountain viewpoint during golden hour"
+              class="hero-img"
+              width="1200"
+              height="675"
+            />
+          </div>
+          <div class="hero-floating-card">
+            <span class="floating-card-label">Next Departure</span>
+            <strong class="floating-card-title">Manali – Sissu – Kasol</strong>
+            <span class="floating-card-meta">Jan 07, 2027 · 16 seats left · ₹5,999</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (Timeleft-inspired 3 steps) -->
+    <section class="section section-surface" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">How It Works</p>
+          <h2 class="section-title">No awkward small talk. Just show up.</h2>
+          <p class="section-desc">
+            We handle the stays, local transport, and group curation so you can focus on the views and the people beside you.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Pick your trip vibe</h3>
+            <p class="step-text">
+              Choose from snowy mountain trails, cliffside beach weekends, or misty forest camps. Every departure is capped at 8–15 travelers.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Book your spot solo</h3>
+            <p class="step-text">
+              Over 85% of our travelers sign up completely alone. We match balanced groups aged 18–38 and share a pre-trip WhatsApp group 48 hours before departure.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Travel &amp; settle in</h3>
+            <p class="step-text">
+              Meet your trip captain and crew at the pickup point. Walk in knowing everyone else chose to be there to meet new people, too.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events / Trips Showcase -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <p class="eyebrow">Upcoming Departures</p>
+            <h2 class="section-title">Where we're heading next</h2>
+          </div>
+          <p class="section-desc compact">
+            Transparent pricing, verified stays, and small curated groups. Pick a date and claim your seat.
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="filter-bar" role="tablist" aria-label="Filter upcoming trips by category" id="events-filter-bar">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Trips</button>
+          <button type="button" class="filter-pill" data-filter="weekend" role="tab" aria-selected="false">Weekend Trips</button>
+          <button type="button" class="filter-pill" data-filter="snow" role="tab" aria-selected="false">Snow Trips</button>
+          <button type="button" class="filter-pill" data-filter="beach" role="tab" aria-selected="false">Beach &amp; Cliffs</button>
+          <button type="button" class="filter-pill" data-filter="camp" role="tab" aria-selected="false">Hostels &amp; Camps</button>
+          <button type="button" class="filter-pill" data-filter="weekday" role="tab" aria-selected="false">Weekday Escapes</button>
+        </div>
+
+        <!-- Events Grid (populated & filterable via script.js, with semantic fallback) -->
+        <div class="events-grid" id="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- Past Photos & Memories Gallery -->
+    <section class="section section-surface" id="photos">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <p class="eyebrow">Past Photos &amp; Memories</p>
+            <h2 class="section-title">Real frames from past trips</h2>
+          </div>
+          <div class="filter-bar gallery-filters" role="tablist" aria-label="Filter past photos" id="gallery-filter-bar">
+            <button type="button" class="filter-pill active" data-gallery-filter="all" role="tab" aria-selected="true">All Photos</button>
+            <button type="button" class="filter-pill" data-gallery-filter="mountains" role="tab" aria-selected="false">Mountains</button>
+            <button type="button" class="filter-pill" data-gallery-filter="beaches" role="tab" aria-selected="false">Coast &amp; Cliffs</button>
+            <button type="button" class="filter-pill" data-gallery-filter="nights" role="tab" aria-selected="false">Bonfires &amp; Camps</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Who We Are (Stranger Trips content in Timeleft editorial layout) -->
+    <section class="section" id="about">
+      <div class="container about-layout">
+        <div class="about-intro">
+          <p class="eyebrow">Who We Are</p>
+          <h2 class="section-title">Not your average travel group.</h2>
+          <p class="about-lead">
+            Poyivaraam brings together strangers from all walks of life—students, freelancers, designers, engineers, founders—and turns them into friends through shared roads, chai stops, and unscripted moments.
+          </p>
+          <p class="about-body">
+            No megaphone tour guides. No rushed checklist sightseeing. Just thoughtfully paced itineraries where you actually have time to talk, laugh, and breathe.
+          </p>
+          <button type="button" class="btn btn-primary" id="about-join-btn" data-open-booking="">Reserve Your Next Trip</button>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>Solo-Friendly</h3>
+            <p>Designed from day one for individuals who want to explore without waiting on anyone else's calendar.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>Social Vibes</h3>
+            <p>Every trip includes sunset circles, bonfire stories, and shared local meals that spark effortless conversations.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>Community First</h3>
+            <p>We're not a traditional tour operator—we're a tribe of curious, respectful travelers who keep meeting up.</p>
+          </article>
+          <article class="pillar-card">
+            <h3>Adults Only (18–38)</h3>
+            <p>Curated for young adults and working professionals. No family packages, no kids—just free-spirited energy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Trip Vibe Matcher (Timeleft Quiz-inspired) -->
+    <section class="section section-accent" id="vibe-matcher">
+      <div class="container matcher-box">
+        <div class="matcher-header">
+          <p class="eyebrow">Quick Vibe Check</p>
+          <h2 class="section-title">Not sure which trip to pick?</h2>
+          <p class="section-desc">Answer 3 quick questions and we'll match you with the right upcoming departure.</p>
+        </div>
+
+        <div class="matcher-card" id="matcher-card">
+          <div class="matcher-progress" id="matcher-progress">Step 1 of 3</div>
+          <h3 class="matcher-question" id="matcher-question">What scenery recharges you most?</h3>
+          <div class="matcher-options" id="matcher-options"></div>
+          <div class="matcher-result" id="matcher-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories / Member Quotes -->
+    <section class="section" id="stories">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="eyebrow">Reasons to Show Up</p>
+          <h2 class="section-title">Strangers who became regulars</h2>
+        </div>
+
+        <div class="stories-grid">
+          <blockquote class="story-card">
+            <p class="story-quote">
+              “I signed up for the Varkala weekend completely nervous because I knew zero people. By Saturday night on the cliff, it felt like we'd known each other for years. Four of us already booked Manali together.”
+            </p>
+            <footer class="story-author">
+              <strong>Ananya R.</strong>
+              <span>Product Designer · Kochi</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card">
+            <p class="story-quote">
+              “Moved to Bangalore for work and my weekends were just scrolling. Poyivaraam's Coorg forest camp got me out of my shell—real conversations around a bonfire, zero awkwardness.”
+            </p>
+            <footer class="story-author">
+              <strong>Karthik M.</strong>
+              <span>Software Engineer · Bengaluru</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card">
+            <p class="story-quote">
+              “The group size of 12 is the sweet spot. Everyone actually talks to everyone, the stays are aesthetic and clean, and the trip captain feels like a friend rather than a guide.”
+            </p>
+            <footer class="story-author">
+              <strong>Meera S.</strong>
+              <span>Architect · Chennai</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs Accordion -->
+    <section class="section section-surface" id="faqs">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Frequently Asked Questions</p>
+          <h2 class="section-title">Everything you need to know before packing</h2>
+          <p class="section-desc">
+            Still wondering how a trip with strangers works? Here are the honest answers.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">What's included when I book a Poyivaraam trip?</summary>
+            <div class="faq-answer">
+              <p>We handle curated stays (boutique hostels or forest camps), local group transport from the pickup hub, guided experiences/treks, bonfire nights, and a dedicated trip captain. Meals outside included breakfasts/dinners and personal expenses are pay-as-you-go so you have freedom to explore local cafés.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Is it safe for solo travelers and solo women?</summary>
+            <div class="faq-answer">
+              <p>Yes—over 60% of our travelers are solo women. Every traveler's profile is verified before confirmation, we maintain balanced group ratios, stay only at vetted properties, and our trip captains stay with the group throughout the journey.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">How are groups formed and what's the age limit?</summary>
+            <div class="faq-answer">
+              <p>Our trips are strictly for adults aged 18–38. Groups are kept intimate (8–15 people) so nobody gets lost in a crowd. We introduce everyone on a private WhatsApp group 48 hours before departure.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">Can I join with a friend or my partner?</summary>
+            <div class="faq-answer">
+              <p>Of course! You can join solo or bring a friend—just keep an open mind to mingle with the rest of the table and van so everyone feels included.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">What about corporate or custom group offsites?</summary>
+            <div class="faq-answer">
+              <p>We also host custom weekend offsites and team retreats for startups and remote teams. Use the booking form and mention "Corporate Custom Trip" to get a tailored itinerary.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stay Updated / Newsletter -->
+    <section class="section" id="stay-updated">
+      <div class="container newsletter-box">
+        <div class="newsletter-content">
+          <p class="eyebrow">Stay Updated</p>
+          <h2 class="section-title">First dibs on new departures</h2>
+          <p class="section-desc">
+            Get notified when new weekend drops, snow treks, and secret trips go live—before seats fill up.
+          </p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+          <button type="submit" class="btn btn-primary" id="newsletter-submit-btn">Notify Me</button>
+          <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand footer-logo">
+          <span class="brand-name">poyivaraam</span>
+        </a>
+        <p class="footer-tagline">
+          Come solo. Leave with friends. Curated small-group travel for adults 18–38 across mountains, coasts, and forest camps.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#events">Upcoming Trips</a></li>
+          <li><a href="#photos">Past Photos</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#about">Who We Are</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#events" data-footer-filter="weekend">Weekend Trips</a></li>
+          <li><a href="#events" data-footer-filter="snow">Snow Trips</a></li>
+          <li><a href="#events" data-footer-filter="beach">Beach &amp; Cliffs</a></li>
+          <li><a href="#events" data-footer-filter="camp">Hostels &amp; Camps</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@poyivaraam.in">hello@poyivaraam.in</a></li>
+          <li><a href="tel:+919914775720">+91 99147 75720</a></li>
+          <li><span>Kochi · Bengaluru · Manali</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Poyivaraam. All rights reserved.</p>
+      <p class="footer-note">Made for solo travelers &amp; curious souls.</p>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="booking-modal-close" aria-label="Close booking form">&times;</button>
+      <p class="eyebrow">Reserve Your Seat</p>
+      <h2 class="modal-title" id="booking-modal-title">Book Your Trip</h2>
+      <p class="modal-trip-badge" id="booking-trip-summary">Select a trip or tell us your preferred dates.</p>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="form-group">
+          <label for="booking-trip-select">Trip / Experience</label>
+          <select id="booking-trip-select" name="trip" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-name">Full Name</label>
+          <input type="text" id="booking-name" name="fullName" placeholder="e.g. Arjun Menon" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-phone">Phone</label>
+            <input type="tel" id="booking-phone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label for="booking-whatsapp">WhatsApp (Optional)</label>
+            <input type="tel" id="booking-whatsapp" name="whatsapp" placeholder="Same as phone" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-email">Email</label>
+          <input type="email" id="booking-email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="booking-submit-btn">Submit Booking Request</button>
+      </form>
+
+      <div class="booking-confirmation" id="booking-confirmation" hidden>
+        <div class="confirmation-icon" aria-hidden="true">&#10003;</div>
+        <h3>Spot Request Received!</h3>
+        <p id="booking-confirmation-text"></p>
+        <button type="button" class="btn btn-secondary" id="booking-done-btn">Back to Trips</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox-backdrop" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Past trip photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8592;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" />
+      <figcaption class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-meta"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">&#8594;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
