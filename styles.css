@@ -878,6 +878,18 @@ button {
   margin: 0;
 }
 
+.footer-credit-link {
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.footer-credit-link:hover {
+  color: var(--accent-coral);
+}
+
 /* 404 Page */
 .not-found-page {
   min-height: 100vh;
