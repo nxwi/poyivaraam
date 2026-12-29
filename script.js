@@ -1,132 +1,143 @@
 /* ==========================================================================
-   Poyivaraam Oman — Upcoming Events, Coffee Meets, Past Programs & Booking
+   Poyivaraam — Simple, Low-Maintenance Data & Lightbox Script
    ========================================================================== */
 
-const UPCOMING_EVENTS = [
-  {
-    id: "new-year-night-2027",
-    title: "Poyivaraam – New Year Night 2027",
-    category: "beach",
-    categoryLabel: "Beach & Overnight",
-    date: "31 December 2026",
-    duration: "Overnight",
-    frequency: "Barka Sawadi",
-    price: "10 OMR",
-    seatsLeft: 8,
-    lowSeats: true,
-    image: "assets/new-year-night-poster.jpg",
-    imageAlt: "Poyivaraam New Year Night 2027 official event poster",
-    inclusionsImage: "assets/new-year-night-inclusions.jpg",
-    inclusionsAlt: "New Year Night 2027 inclusions: Music Night, Dinner, Games, Pool, Surprise Programs, Gifts, Refreshments Areas",
-    description:
-      "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together at Barka Sawadi.",
-    highlights: ["Music Night", "Delicious Dinner", "Fun Games", "Pool Activities", "Surprise Gifts", "Refreshments", "Campfire"]
-  }
-];
+const UPCOMING_EVENT = {
+  title: "Poyivaraam – New Year Night 2027",
+  date: "31 December 2026",
+  location: "Barka Sawadi, Oman",
+  price: "10 OMR",
+  poster: "assets/new-year-night-poster.jpg",
+  posterAlt: "Poyivaraam New Year Night 2027 official event poster",
+  inclusionsPoster: "assets/new-year-night-inclusions.jpg",
+  inclusionsAlt:
+    "New Year Night 2027 inclusions: Music Night, Dinner, Games, Pool, Surprise Programs, Gifts, Refreshments Areas",
+  description:
+    "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together.",
+  inclusions: [
+    "Music Night",
+    "Delicious Dinner",
+    "Fun Games",
+    "Pool Activities",
+    "Surprise Gifts",
+    "Refreshments Areas",
+    "Campfire"
+  ],
+  whatsappUrl:
+    "https://wa.me/96871284722?text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20book%20New%20Year%20Night%202027%20at%20Barka%20Sawadi!"
+};
 
 const PAST_PHOTOS = [
   {
-    id: "past-1",
     title: "Qantab Private Beach — National Day Camp",
-    location: "Qantab, Muscat · Nov 27, 2026",
-    group: "Bioluminescent beach camp · Stay, Music & Games",
-    category: "beaches",
+    meta: "Qantab, Muscat · Nov 27, 2026",
     layout: "featured",
     src: "assets/past-qantab-beach.jpg",
-    alt: "Poyivaraam Qantab Private Beach Camp poster and night beach campfire photo"
+    alt: "Poyivaraam Qantab Private Beach Camp poster and night beach campfire"
   },
   {
-    id: "past-2",
     title: "Jebel Akhdar She Camp",
-    location: "Jebel Akhdar, Oman · Oct 23, 2026",
-    group: "Women-only mountain camp · Poyivaraam × Flamingos",
-    category: "desert",
+    meta: "Jebel Akhdar, Oman · Oct 23, 2026",
     layout: "tall",
     src: "assets/past-jebel-akhdar.jpg",
-    alt: "Jebel Akhdar She Camp women travelers seated on mountain ridge beside tent"
+    alt: "Jebel Akhdar She Camp mountain gathering"
   },
   {
-    id: "past-3",
     title: "Desert Strangers Camp — Bidiya",
-    location: "Bidiya, Oman · Nov 13, 2026",
-    group: "30 OMR · Tents, Dinner, Transport & Bonfire",
-    category: "desert",
+    meta: "Bidiya, Oman · Nov 13, 2026",
     layout: "standard",
     src: "assets/past-bidiya-desert.jpg",
     alt: "Desert Strangers Camp in Bidiya Oman with desert tent and sunset campfire"
   },
   {
-    id: "past-4",
     title: "Bidiya Bonfire & Acoustic Night",
-    location: "Bidiya Sands · Nov 13, 2026",
-    group: "Music, stories & tea under desert skies",
-    category: "meets",
+    meta: "Bidiya Sands · Nov 13, 2026",
     layout: "standard",
     src: "assets/past-bidiya-campfire.jpg",
-    alt: "Strangers gathered around a desert campfire playing guitar in Bidiya"
+    alt: "Group gathered around a desert campfire playing guitar in Bidiya"
   },
   {
-    id: "past-5",
-    title: "Muscat Coffee & Sunset Chai Meets",
-    location: "Muscat · Weekly Gatherings",
-    group: "6–10 strangers · Icebreakers & real talk",
-    category: "meets",
+    title: "Muscat Coffee & City Meets",
+    meta: "Muscat · Small Group Gatherings",
     layout: "standard",
     src: "assets/hero-group-trip.jpg",
-    alt: "Young adults laughing together during a weekend gathering"
+    alt: "Group of people laughing together during a weekend gathering"
   },
   {
-    id: "past-6",
     title: "Ghubra Lake Park One-Day Meet-Up",
-    location: "Ghubra Lake Park, Muscat · Dec 25, 2026",
-    group: "3 OMR · Stories, Games & Music",
-    category: "meets",
+    meta: "Ghubra Lake Park, Muscat · Dec 25, 2026",
     layout: "featured",
     src: "assets/trip-coorg-camp.jpg",
-    alt: "Small group of friends gathered around warm string lights and campfire"
+    alt: "Friends gathered together around warm lights and campfire"
   }
 ];
 
-const VIBE_QUESTIONS = [
-  {
-    question: "What kind of experience are you in the mood for?",
-    options: [
-      { label: "A quick 2–3 hour coffee or park meet in Muscat", tag: "coffee" },
-      { label: "An overnight beach party or coastal camp", tag: "beach" },
-      { label: "Desert dunes in Bidiya or mountain air in Jebel Akhdar", tag: "desert" }
-    ]
-  },
-  {
-    question: "What's your ideal budget & format?",
-    options: [
-      { label: "Light & easy (3–10 OMR)", tag: "light" },
-      { label: "All-inclusive overnight camp (18–30 OMR)", tag: "camp" }
-    ]
-  },
-  {
-    question: "Who would you like to travel or meet with?",
-    options: [
-      { label: "Mixed group (solo travelers, friends & families — all ages)", tag: "mixed" },
-      { label: "Women-only mountain camp edition", tag: "women" }
-    ]
-  }
-];
+/* Render Upcoming Event */
+function renderUpcomingEvent() {
+  const container = document.getElementById("upcoming-event-container");
+  if (!container) return;
 
-/* DOM Elements */
-const eventsGrid = document.getElementById("events-grid");
-const eventsFilterBar = document.getElementById("events-filter-bar");
-const galleryGrid = document.getElementById("gallery-grid");
-const galleryFilterBar = document.getElementById("gallery-filter-bar");
+  container.innerHTML = `
+    <article class="upcoming-card">
+      <div class="upcoming-posters">
+        <img src="${UPCOMING_EVENT.poster}" alt="${UPCOMING_EVENT.posterAlt}" loading="lazy" />
+        <img src="${UPCOMING_EVENT.inclusionsPoster}" alt="${UPCOMING_EVENT.inclusionsAlt}" loading="lazy" />
+      </div>
+      <div class="upcoming-body">
+        <div class="upcoming-meta">
+          <span>${UPCOMING_EVENT.date}</span>
+          <span>·</span>
+          <span>${UPCOMING_EVENT.location}</span>
+        </div>
+        <h3 class="upcoming-title">${UPCOMING_EVENT.title}</h3>
+        <p class="upcoming-desc">${UPCOMING_EVENT.description}</p>
+        <div class="upcoming-inclusions">
+          ${UPCOMING_EVENT.inclusions.map((item) => `<span class="inclusion-chip">${item}</span>`).join("")}
+        </div>
+        <div class="upcoming-footer">
+          <div class="upcoming-price">
+            <span class="price-value">${UPCOMING_EVENT.price}</span>
+            <span class="price-note">per person</span>
+          </div>
+          <a
+            href="${UPCOMING_EVENT.whatsappUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+    </article>
+  `;
+}
 
-const bookingModal = document.getElementById("booking-modal");
-const bookingModalClose = document.getElementById("booking-modal-close");
-const bookingTripSelect = document.getElementById("booking-trip-select");
-const bookingTripSummary = document.getElementById("booking-trip-summary");
-const bookingForm = document.getElementById("booking-form");
-const bookingConfirmation = document.getElementById("booking-confirmation");
-const bookingConfirmationText = document.getElementById("booking-confirmation-text");
-const bookingDoneBtn = document.getElementById("booking-done-btn");
+/* Render Past Photos */
+function renderGallery() {
+  const galleryGrid = document.getElementById("gallery-grid");
+  if (!galleryGrid) return;
 
+  galleryGrid.innerHTML = PAST_PHOTOS.map(
+    (photo, idx) => `
+    <figure
+      class="gallery-item ${photo.layout}"
+      tabindex="0"
+      role="button"
+      aria-label="View photo: ${photo.title}"
+      data-photo-index="${idx}"
+    >
+      <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+      <figcaption class="gallery-overlay">
+        <span class="gallery-caption-title">${photo.title}</span>
+        <span class="gallery-caption-meta">${photo.meta}</span>
+      </figcaption>
+    </figure>
+  `
+  ).join("");
+}
+
+/* Lightbox */
 const lightbox = document.getElementById("photo-lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxTitle = document.getElementById("lightbox-title");
@@ -134,139 +145,11 @@ const lightboxMeta = document.getElementById("lightbox-meta");
 const lightboxClose = document.getElementById("lightbox-close");
 const lightboxPrev = document.getElementById("lightbox-prev");
 const lightboxNext = document.getElementById("lightbox-next");
+let activeIndex = 0;
 
-const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-const mobileNav = document.getElementById("mobile-nav");
-const newsletterForm = document.getElementById("newsletter-form");
-const newsletterEmail = document.getElementById("newsletter-email");
-const newsletterFeedback = document.getElementById("newsletter-feedback");
-
-let activeLightboxIndex = 0;
-let currentGalleryList = [...PAST_PHOTOS];
-let vibeStep = 0;
-let vibeAnswers = [];
-
-/* Render Upcoming Events */
-function renderEvents(filter = "all") {
-  const filtered =
-    filter === "all"
-      ? UPCOMING_EVENTS
-      : UPCOMING_EVENTS.filter((ev) => ev.category === filter);
-
-  eventsGrid.classList.toggle("single-event", filtered.length === 1);
-
-  eventsGrid.innerHTML = filtered
-    .map(
-      (ev) => `
-      <article class="event-card ${filtered.length === 1 ? "event-card-featured" : ""}" data-category="${ev.category}">
-        <div class="event-card-media ${ev.inclusionsImage ? "dual-posters" : ""}">
-          <img src="${ev.image}" alt="${ev.imageAlt}" loading="lazy" />
-          ${
-            ev.inclusionsImage
-              ? `<img src="${ev.inclusionsImage}" alt="${ev.inclusionsAlt}" loading="lazy" />`
-              : ""
-          }
-          <div class="event-badges">
-            <span class="event-category-tag">${ev.categoryLabel}</span>
-            <span class="event-seats-tag ${ev.lowSeats ? "low" : ""}">${ev.seatsLeft} slots left</span>
-          </div>
-        </div>
-        <div class="event-card-body">
-          <div class="event-meta-row">
-            <span>${ev.date} · ${ev.duration}</span>
-            <span class="event-frequency">${ev.frequency}</span>
-          </div>
-          <h3 class="event-title">${ev.title}</h3>
-          <p class="event-desc">${ev.description}</p>
-          <div class="event-highlights">
-            ${ev.highlights.map((h) => `<span class="highlight-chip">${h}</span>`).join("")}
-          </div>
-          <div class="event-card-footer">
-            <div class="event-price">
-              <span class="price-value">${ev.price}</span>
-              <span class="price-note">per person</span>
-            </div>
-            <button
-              type="button"
-              class="btn btn-primary btn-sm"
-              data-open-booking="${ev.id}"
-            >
-              Book Spot
-            </button>
-          </div>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-}
-
-/* Render Past Programs & Photos */
-function renderGallery(filter = "all") {
-  currentGalleryList =
-    filter === "all" ? [...PAST_PHOTOS] : PAST_PHOTOS.filter((p) => p.category === filter);
-
-  galleryGrid.innerHTML = currentGalleryList
-    .map(
-      (photo, idx) => `
-      <figure
-        class="gallery-item ${photo.layout}"
-        tabindex="0"
-        role="button"
-        aria-label="View program: ${photo.title}"
-        data-photo-index="${idx}"
-      >
-        <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
-        <figcaption class="gallery-overlay">
-          <span class="gallery-caption-title">${photo.title}</span>
-          <span class="gallery-caption-meta">${photo.location} · ${photo.group}</span>
-        </figcaption>
-      </figure>
-    `
-    )
-    .join("");
-}
-
-/* Populate Booking Select */
-function populateBookingSelect() {
-  const options = UPCOMING_EVENTS.map(
-    (ev) => `<option value="${ev.id}">${ev.title} (${ev.date} · ${ev.price})</option>`
-  );
-  options.push(`<option value="custom-group">Corporate / Custom Group Trip in Oman</option>`);
-  bookingTripSelect.innerHTML = options.join("");
-}
-
-/* Open / Close Booking Modal */
-function openBookingModal(tripId = "") {
-  if (tripId) {
-    bookingTripSelect.value = tripId;
-  }
-  updateBookingSummary();
-  bookingForm.hidden = false;
-  bookingConfirmation.hidden = true;
-  bookingModal.hidden = false;
-  document.body.style.overflow = "hidden";
-  document.getElementById("booking-name").focus();
-}
-
-function closeBookingModal() {
-  bookingModal.hidden = true;
-  document.body.style.overflow = "";
-}
-
-function updateBookingSummary() {
-  const selected = UPCOMING_EVENTS.find((ev) => ev.id === bookingTripSelect.value);
-  if (selected) {
-    bookingTripSummary.textContent = `${selected.date} · ${selected.frequency} · ${selected.price} · ${selected.seatsLeft} slots left`;
-  } else {
-    bookingTripSummary.textContent = "Custom group itinerary for teams, friends & communities in Oman.";
-  }
-}
-
-/* Lightbox Controls */
 function openLightbox(index) {
-  activeLightboxIndex = index;
-  updateLightboxContent();
+  activeIndex = index;
+  updateLightbox();
   lightbox.hidden = false;
   document.body.style.overflow = "hidden";
   lightboxClose.focus();
@@ -277,176 +160,33 @@ function closeLightbox() {
   document.body.style.overflow = "";
 }
 
-function updateLightboxContent() {
-  const item = currentGalleryList[activeLightboxIndex];
+function updateLightbox() {
+  const item = PAST_PHOTOS[activeIndex];
   if (!item) return;
   lightboxImg.src = item.src;
   lightboxImg.alt = item.alt;
   lightboxTitle.textContent = item.title;
-  lightboxMeta.textContent = `${item.location} · ${item.group}`;
+  lightboxMeta.textContent = item.meta;
 }
 
 function stepLightbox(delta) {
-  if (!currentGalleryList.length) return;
-  activeLightboxIndex =
-    (activeLightboxIndex + delta + currentGalleryList.length) % currentGalleryList.length;
-  updateLightboxContent();
+  activeIndex = (activeIndex + delta + PAST_PHOTOS.length) % PAST_PHOTOS.length;
+  updateLightbox();
 }
 
-/* Vibe Matcher Quiz */
-function renderVibeStep() {
-  const progressEl = document.getElementById("matcher-progress");
-  const questionEl = document.getElementById("matcher-question");
-  const optionsEl = document.getElementById("matcher-options");
-  const resultEl = document.getElementById("matcher-result");
-
-  if (vibeStep < VIBE_QUESTIONS.length) {
-    const current = VIBE_QUESTIONS[vibeStep];
-    progressEl.hidden = false;
-    questionEl.hidden = false;
-    optionsEl.hidden = false;
-    resultEl.hidden = true;
-
-    progressEl.textContent = `Step ${vibeStep + 1} of ${VIBE_QUESTIONS.length}`;
-    questionEl.textContent = current.question;
-    optionsEl.innerHTML = current.options
-      .map(
-        (opt) => `
-        <button type="button" class="matcher-option-btn" data-vibe-tag="${opt.tag}">
-          <span>${opt.label}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </button>
-      `
-      )
-      .join("");
-  } else {
-    const experience = vibeAnswers[0];
-    const budget = vibeAnswers[1];
-    const groupPref = vibeAnswers[2];
-    let matchedId = "muscat-coffee-meet";
-
-    if (groupPref === "women") matchedId = "jebel-akhdar-she-camp";
-    else if (experience === "beach" && budget === "light") matchedId = "new-year-night-2027";
-    else if (experience === "beach") matchedId = "qantab-bioluminescence-camp";
-    else if (experience === "desert") matchedId = "bidiya-desert-camp";
-    else if (experience === "coffee") matchedId = "muscat-coffee-meet";
-
-    const trip = UPCOMING_EVENTS.find((ev) => ev.id === matchedId) || UPCOMING_EVENTS[0];
-
-    progressEl.textContent = "Your Oman Match";
-    questionEl.hidden = true;
-    optionsEl.hidden = true;
-    resultEl.hidden = false;
-    resultEl.innerHTML = `
-      <div class="matcher-result-card">
-        <h4>${trip.title}</h4>
-        <p>${trip.description}</p>
-        <p><strong>${trip.date}</strong> · ${trip.frequency} · ${trip.price} (${trip.seatsLeft} slots left)</p>
-        <div class="matcher-result-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-open-booking="${trip.id}">Book This Spot</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="matcher-reset-btn">Try Again</button>
-        </div>
-      </div>
-    `;
-  }
-}
-
-/* Event Listeners */
-if (eventsFilterBar) {
-  eventsFilterBar.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-filter]");
-    if (!btn) return;
-    eventsFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
-      p.classList.remove("active");
-      p.setAttribute("aria-selected", "false");
-    });
-    btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
-    renderEvents(btn.dataset.filter);
-  });
-}
-
-galleryFilterBar.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-gallery-filter]");
-  if (!btn) return;
-  galleryFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
-    p.classList.remove("active");
-    p.setAttribute("aria-selected", "false");
-  });
-  btn.classList.add("active");
-  btn.setAttribute("aria-selected", "true");
-  renderGallery(btn.dataset.galleryFilter);
-});
-
-galleryGrid.addEventListener("click", (e) => {
+document.getElementById("gallery-grid").addEventListener("click", (e) => {
   const card = e.target.closest("[data-photo-index]");
-  if (!card) return;
-  openLightbox(Number(card.dataset.photoIndex));
+  if (card) openLightbox(Number(card.dataset.photoIndex));
 });
 
-galleryGrid.addEventListener("keydown", (e) => {
+document.getElementById("gallery-grid").addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     const card = e.target.closest("[data-photo-index]");
-    if (!card) return;
-    e.preventDefault();
-    openLightbox(Number(card.dataset.photoIndex));
-  }
-});
-
-document.addEventListener("click", (e) => {
-  const bookTrigger = e.target.closest("[data-open-booking]");
-  if (bookTrigger) {
-    if (!mobileNav.hidden) {
-      mobileNav.hidden = true;
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    if (card) {
+      e.preventDefault();
+      openLightbox(Number(card.dataset.photoIndex));
     }
-    openBookingModal(bookTrigger.dataset.openBooking);
-    return;
   }
-
-  const footerFilter = e.target.closest("[data-footer-filter]");
-  if (footerFilter && eventsFilterBar) {
-    const cat = footerFilter.dataset.footerFilter;
-    const targetTab = eventsFilterBar.querySelector(`[data-filter="${cat}"]`);
-    if (targetTab) targetTab.click();
-    return;
-  }
-
-  const vibeOpt = e.target.closest("[data-vibe-tag]");
-  if (vibeOpt) {
-    vibeAnswers.push(vibeOpt.dataset.vibeTag);
-    vibeStep += 1;
-    renderVibeStep();
-    return;
-  }
-
-  if (e.target.id === "matcher-reset-btn") {
-    vibeStep = 0;
-    vibeAnswers = [];
-    renderVibeStep();
-  }
-});
-
-bookingTripSelect.addEventListener("change", updateBookingSummary);
-bookingModalClose.addEventListener("click", closeBookingModal);
-bookingDoneBtn.addEventListener("click", closeBookingModal);
-
-bookingModal.addEventListener("click", (e) => {
-  if (e.target === bookingModal) closeBookingModal();
-});
-
-bookingForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!bookingForm.checkValidity()) {
-    bookingForm.reportValidity();
-    return;
-  }
-  const name = document.getElementById("booking-name").value.trim();
-  const tripLabel = bookingTripSelect.options[bookingTripSelect.selectedIndex].text;
-  bookingConfirmationText.textContent = `Thanks, ${name}! We've reserved a provisional slot for ${tripLabel}. Team Poyivaraam will reach out on WhatsApp (+968 7128 4722) shortly.`;
-  bookingForm.hidden = true;
-  bookingConfirmation.hidden = false;
-  bookingForm.reset();
 });
 
 lightboxClose.addEventListener("click", closeLightbox);
@@ -457,13 +197,16 @@ lightbox.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (!bookingModal.hidden && e.key === "Escape") closeBookingModal();
   if (!lightbox.hidden) {
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   }
 });
+
+/* Mobile Menu */
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileNav = document.getElementById("mobile-nav");
 
 mobileMenuBtn.addEventListener("click", () => {
   const isOpen = !mobileNav.hidden;
@@ -478,19 +221,6 @@ mobileNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-newsletterForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const val = newsletterEmail.value.trim();
-  if (!val || !newsletterEmail.checkValidity()) {
-    newsletterFeedback.textContent = "Please enter a valid email address.";
-    return;
-  }
-  newsletterFeedback.textContent = `You're on the list (${val}). We'll ping you before the next Oman meet or camp drops!`;
-  newsletterForm.reset();
-});
-
-/* Initial Render */
-populateBookingSelect();
-renderEvents("all");
-renderGallery("all");
-renderVibeStep();
+/* Init */
+renderUpcomingEvent();
+renderGallery();
