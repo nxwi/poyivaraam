@@ -27,49 +27,12 @@ const UPCOMING_EVENT = {
     "https://wa.me/96871284722?text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20book%20New%20Year%20Night%202027%20at%20Barka%20Sawadi!"
 };
 
-const PAST_PHOTOS = [
-  {
-    title: "Qantab Private Beach — National Day Camp",
-    meta: "Qantab, Muscat · Nov 27, 2026",
-    layout: "featured",
-    src: "assets/past-qantab-beach.jpg",
-    alt: "Poyivaraam Qantab Private Beach Camp poster and night beach campfire"
-  },
-  {
-    title: "Jebel Akhdar She Camp",
-    meta: "Jebel Akhdar, Oman · Oct 23, 2026",
-    layout: "tall",
-    src: "assets/past-jebel-akhdar.jpg",
-    alt: "Jebel Akhdar She Camp mountain gathering"
-  },
-  {
-    title: "Desert Strangers Camp — Bidiya",
-    meta: "Bidiya, Oman · Nov 13, 2026",
-    layout: "standard",
-    src: "assets/past-bidiya-desert.jpg",
-    alt: "Desert Strangers Camp in Bidiya Oman with desert tent and sunset campfire"
-  },
-  {
-    title: "Bidiya Bonfire & Acoustic Night",
-    meta: "Bidiya Sands · Nov 13, 2026",
-    layout: "standard",
-    src: "assets/past-bidiya-campfire.jpg",
-    alt: "Group gathered around a desert campfire playing guitar in Bidiya"
-  },
-  {
-    title: "Muscat Coffee & City Meets",
-    meta: "Muscat · Small Group Gatherings",
-    layout: "standard",
-    src: "assets/hero-group-trip.jpg",
-    alt: "Group of people laughing together during a weekend gathering"
-  },
-  {
-    title: "Ghubra Lake Park One-Day Meet-Up",
-    meta: "Ghubra Lake Park, Muscat · Dec 25, 2026",
-    layout: "featured",
-    src: "assets/trip-coorg-camp.jpg",
-    alt: "Friends gathered together around warm lights and campfire"
-  }
+const INSTAGRAM_POSTS = [
+  "https://www.instagram.com/p/DhDC7jmy5dR/",
+  "https://www.instagram.com/p/Dgcj38moCYw/",
+  "https://www.instagram.com/p/DgHhXNiI9H6/",
+  "https://www.instagram.com/p/Df1_trLoW0k/",
+  "https://www.instagram.com/p/Dermhbso9I0/"
 ];
 
 /* Render Upcoming Event */
@@ -113,96 +76,51 @@ function renderUpcomingEvent() {
   `;
 }
 
-/* Render Past Photos */
-function renderGallery() {
-  const galleryGrid = document.getElementById("gallery-grid");
-  if (!galleryGrid) return;
+/* Render Instagram Posts */
+function renderInstagramPosts() {
+  const grid = document.getElementById("instagram-grid");
+  if (!grid) return;
 
-  galleryGrid.innerHTML = PAST_PHOTOS.map(
-    (photo, idx) => `
-    <figure
-      class="gallery-item ${photo.layout}"
-      tabindex="0"
-      role="button"
-      aria-label="View photo: ${photo.title}"
-      data-photo-index="${idx}"
-    >
-      <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
-      <figcaption class="gallery-overlay">
-        <span class="gallery-caption-title">${photo.title}</span>
-        <span class="gallery-caption-meta">${photo.meta}</span>
-      </figcaption>
-    </figure>
-  `
-  ).join("");
-}
+  grid.innerHTML =
+    INSTAGRAM_POSTS.map((rawUrl) => {
+      const cleanUrl = rawUrl.endsWith("/") ? rawUrl : `${rawUrl}/`;
+      const embedUrl = `${cleanUrl}?utm_source=ig_embed&utm_campaign=loading`;
 
-/* Lightbox */
-const lightbox = document.getElementById("photo-lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxTitle = document.getElementById("lightbox-title");
-const lightboxMeta = document.getElementById("lightbox-meta");
-const lightboxClose = document.getElementById("lightbox-close");
-const lightboxPrev = document.getElementById("lightbox-prev");
-const lightboxNext = document.getElementById("lightbox-next");
-let activeIndex = 0;
+      return `
+        <div class="ig-card">
+          <blockquote
+            class="instagram-media"
+            data-instgrm-permalink="${embedUrl}"
+            data-instgrm-version="14"
+          >
+            <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="ig-fallback-link">
+              View this post on Instagram (@poyivaraam.com_)
+            </a>
+          </blockquote>
+        </div>
+      `;
+    }).join("") +
+    `
+      <a
+        href="https://www.instagram.com/poyivaraam.com_/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ig-more-card"
+      >
+        <img src="assets/logo.png" alt="Poyivaraam logo" class="ig-more-avatar" width="64" height="64" />
+        <span class="ig-more-handle">@poyivaraam.com_</span>
+        <h3 class="ig-more-title">Explore all 182+ posts &amp; reels</h3>
+        <p class="ig-more-desc">
+          See highlights from 14th Camp, She Camp, Onam, Salalah trips, and upcoming announcements.
+        </p>
+        <span class="btn btn-primary btn-sm">Open Instagram &rarr;</span>
+      </a>
+    `;
 
-function openLightbox(index) {
-  activeIndex = index;
-  updateLightbox();
-  lightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-  lightboxClose.focus();
-}
-
-function closeLightbox() {
-  lightbox.hidden = true;
-  document.body.style.overflow = "";
-}
-
-function updateLightbox() {
-  const item = PAST_PHOTOS[activeIndex];
-  if (!item) return;
-  lightboxImg.src = item.src;
-  lightboxImg.alt = item.alt;
-  lightboxTitle.textContent = item.title;
-  lightboxMeta.textContent = item.meta;
-}
-
-function stepLightbox(delta) {
-  activeIndex = (activeIndex + delta + PAST_PHOTOS.length) % PAST_PHOTOS.length;
-  updateLightbox();
-}
-
-document.getElementById("gallery-grid").addEventListener("click", (e) => {
-  const card = e.target.closest("[data-photo-index]");
-  if (card) openLightbox(Number(card.dataset.photoIndex));
-});
-
-document.getElementById("gallery-grid").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    const card = e.target.closest("[data-photo-index]");
-    if (card) {
-      e.preventDefault();
-      openLightbox(Number(card.dataset.photoIndex));
-    }
+  if (window.instgrm && window.instgrm.Embeds) {
+    window.instgrm.Embeds.process();
   }
-});
-
-lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", () => stepLightbox(-1));
-lightboxNext.addEventListener("click", () => stepLightbox(1));
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.hidden) {
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") stepLightbox(-1);
-    if (e.key === "ArrowRight") stepLightbox(1);
-  }
-});
+}
 
 /* Mobile Menu */
 const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -223,4 +141,10 @@ mobileNav.querySelectorAll("a").forEach((link) => {
 
 /* Init */
 renderUpcomingEvent();
-renderGallery();
+renderInstagramPosts();
+
+window.addEventListener("load", () => {
+  if (window.instgrm && window.instgrm.Embeds) {
+    window.instgrm.Embeds.process();
+  }
+});
