@@ -19,91 +19,6 @@ const UPCOMING_EVENTS = [
     description:
       "Welcome 2027 with strangers who become friends—music night, delicious dinner, fun games, pool activities, surprise gifts & campfire.",
     highlights: ["Music & Dinner", "Pool & Games", "Campfire"]
-  },
-  {
-    id: "muscat-coffee-meet",
-    title: "Muscat Strangers Coffee Meet",
-    category: "coffee",
-    categoryLabel: "Coffee & City Meets",
-    date: "Jan 03, 2027",
-    duration: "2.5 Hours",
-    frequency: "Shatti Al Qurum",
-    price: "3 OMR",
-    seatsLeft: 6,
-    lowSeats: true,
-    image: "assets/hero-group-trip.jpg",
-    imageAlt: "Small group of young adults laughing and connecting over conversations",
-    description:
-      "A relaxed evening coffee meet-up in Muscat for 6–10 solo attendees. Guided icebreakers, stories, and easy conversations over specialty coffee.",
-    highlights: ["6–10 people", "Solo-friendly", "Weekly in Muscat"]
-  },
-  {
-    id: "bidiya-desert-camp",
-    title: "Desert Strangers Camp — Bidiya",
-    category: "desert",
-    categoryLabel: "Desert & Mountains",
-    date: "Jan 15, 2027",
-    duration: "1N / 2D",
-    frequency: "Wahiba Sands",
-    price: "30 OMR",
-    seatsLeft: 10,
-    lowSeats: false,
-    image: "assets/past-bidiya-campfire.jpg",
-    imageAlt: "Desert Strangers Camp in Bidiya with tents, campfire, and guitar music under sunset",
-    description:
-      "Head away from the hustle into the Omani desert. Includes transportation, camping tents, breakfast, dinner, tea & snacks, music, and games.",
-    highlights: ["Transport included", "Tents & Meals", "Bonfire & Music"]
-  },
-  {
-    id: "qantab-bioluminescence-camp",
-    title: "Qantab Private Beach Camp",
-    category: "beach",
-    categoryLabel: "Beach & Overnight",
-    date: "Jan 22, 2027",
-    duration: "1N / 2D",
-    frequency: "Qantab, Muscat",
-    price: "18 OMR",
-    seatsLeft: 9,
-    lowSeats: false,
-    image: "assets/trip-varkala-beach.jpg",
-    imageAlt: "Coastal sunset gathering by the sea with small group of travelers",
-    description:
-      "Witness shimmering bioluminescent waves at Qantab Private Beach. Includes stay, transportation, breakfast & dinner, music, and beach games.",
-    highlights: ["Private Beach", "Stay & Meals", "Music & Games"]
-  },
-  {
-    id: "jebel-akhdar-she-camp",
-    title: "Jebel Akhdar She Camp (Women-Only)",
-    category: "women",
-    categoryLabel: "Women-Only",
-    date: "Jan 29, 2027",
-    duration: "1N / 2D",
-    frequency: "Jebel Akhdar",
-    price: "25 OMR",
-    seatsLeft: 7,
-    lowSeats: true,
-    image: "assets/past-jebel-akhdar.jpg",
-    imageAlt: "Women travelers camping together on Jebel Akhdar mountain ridge in Oman",
-    description:
-      "A safe, empowering mountain escape curated for women. Includes breakfast, lunch, dinner, tea & snacks, transport, tent stay, music, and games.",
-    highlights: ["Women-only", "All meals", "Mountain camp"]
-  },
-  {
-    id: "ghubra-lake-park-meetup",
-    title: "Strangers One-Day Meet-Up",
-    category: "coffee",
-    categoryLabel: "Coffee & City Meets",
-    date: "Feb 05, 2027",
-    duration: "Half Day",
-    frequency: "Ghubra Lake Park",
-    price: "3 OMR",
-    seatsLeft: 12,
-    lowSeats: false,
-    image: "assets/gallery-bonfire.jpg",
-    imageAlt: "Friends gathered together sharing stories, tea, and acoustic music",
-    description:
-      "Our signature Muscat park hangout! Connect with new people in the city through group games, shared stories, music, and sunset refreshments.",
-    highlights: ["Ghubra Lake Park", "Games & Music", "3 OMR pass"]
   }
 ];
 
@@ -428,17 +343,19 @@ function renderVibeStep() {
 }
 
 /* Event Listeners */
-eventsFilterBar.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-filter]");
-  if (!btn) return;
-  eventsFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
-    p.classList.remove("active");
-    p.setAttribute("aria-selected", "false");
+if (eventsFilterBar) {
+  eventsFilterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    eventsFilterBar.querySelectorAll(".filter-pill").forEach((p) => {
+      p.classList.remove("active");
+      p.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    renderEvents(btn.dataset.filter);
   });
-  btn.classList.add("active");
-  btn.setAttribute("aria-selected", "true");
-  renderEvents(btn.dataset.filter);
-});
+}
 
 galleryFilterBar.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-gallery-filter]");
@@ -479,7 +396,7 @@ document.addEventListener("click", (e) => {
   }
 
   const footerFilter = e.target.closest("[data-footer-filter]");
-  if (footerFilter) {
+  if (footerFilter && eventsFilterBar) {
     const cat = footerFilter.dataset.footerFilter;
     const targetTab = eventsFilterBar.querySelector(`[data-filter="${cat}"]`);
     if (targetTab) targetTab.click();
