@@ -1,196 +1,196 @@
 /* ==========================================================================
-   Poyivaraam — Interactive Events, Past Photos Lightbox, Vibe Matcher & Booking
+   Poyivaraam Oman — Upcoming Events, Coffee Meets, Past Programs & Booking
    ========================================================================== */
 
 const UPCOMING_EVENTS = [
   {
-    id: "manali-sissu-kasol",
-    title: "Manali – Sissu – Kasol – Manikaran",
-    category: "snow",
-    categoryLabel: "Snow Trips",
-    date: "Jan 07, 2027",
-    duration: "4N / 5D",
-    frequency: "Runs bi-weekly",
-    price: "₹5,999",
-    seatsLeft: 16,
-    lowSeats: false,
-    image: "assets/trip-manali-snow.jpg",
-    imageAlt: "Group of solo travelers trekking along a snow-covered ridge in Manali",
-    description:
-      "Snowy trails through Atal Tunnel to Sissu, riverside cafés in Kasol, and bonfire nights with 12–15 fellow solo travelers.",
-    highlights: ["Ages 18–38", "8–15 group", "Boutique hostel"]
-  },
-  {
-    id: "varkala-cliff-escape",
-    title: "Varkala Cliff & Backwater Escape",
+    id: "new-year-night-2027",
+    title: "Poyivaraam – New Year Night 2027",
     category: "beach",
-    categoryLabel: "Beach & Cliffs",
-    date: "Jan 17, 2027",
-    duration: "2N / 3D",
-    frequency: "Every weekend",
-    price: "₹4,499",
-    seatsLeft: 5,
+    categoryLabel: "Beach & Overnight",
+    date: "Dec 31, 2026",
+    duration: "Overnight",
+    frequency: "Barka Sawadi",
+    price: "10 OMR",
+    seatsLeft: 8,
     lowSeats: true,
-    image: "assets/trip-varkala-beach.jpg",
-    imageAlt: "Travelers watching sunset from Varkala red cliffs overlooking the Arabian Sea",
+    image: "assets/past-qantab-beach.jpg",
+    imageAlt: "Poyivaraam beach camp with glowing tents and campfire by the sea in Oman",
     description:
-      "Sunrise kayaking in Munroe backwaters, cliffside sunset circles, surf lessons, and late-night acoustic sessions by the sea.",
-    highlights: ["Ages 18–38", "Solo-friendly", "Sunset circle"]
+      "Welcome 2027 with strangers who become friends—music night, delicious dinner, fun games, pool activities, surprise gifts & campfire.",
+    highlights: ["Music & Dinner", "Pool & Games", "Campfire"]
   },
   {
-    id: "wayanad-coorg-camp",
-    title: "Wayanad & Coorg Misty Forest Camp",
-    category: "camp",
-    categoryLabel: "Hostels & Camps",
-    date: "Jan 24, 2027",
-    duration: "2N / 3D",
-    frequency: "Runs bi-weekly",
-    price: "₹4,899",
-    seatsLeft: 7,
+    id: "muscat-coffee-meet",
+    title: "Muscat Strangers Coffee Meet",
+    category: "coffee",
+    categoryLabel: "Coffee & City Meets",
+    date: "Jan 03, 2027",
+    duration: "2.5 Hours",
+    frequency: "Shatti Al Qurum",
+    price: "3 OMR",
+    seatsLeft: 6,
     lowSeats: true,
-    image: "assets/trip-coorg-camp.jpg",
-    imageAlt: "Glamping tents glowing with warm string lights around a campfire in Coorg",
+    image: "assets/hero-group-trip.jpg",
+    imageAlt: "Small group of young adults laughing and connecting over conversations",
     description:
-      "Coffee-estate glamping under misty canopies, waterfall hikes, estate walks, and unscripted bonfire conversations.",
-    highlights: ["Glamping tents", "Bonfire & chai", "10–14 group"]
+      "A relaxed evening coffee meet-up in Muscat for 6–10 solo attendees. Guided icebreakers, stories, and easy conversations over specialty coffee.",
+    highlights: ["6–10 people", "Solo-friendly", "Weekly in Muscat"]
   },
   {
-    id: "munnar-tea-trail",
-    title: "Munnar Tea Trail & Kolukkumalai Sunrise",
-    category: "weekend",
-    categoryLabel: "Weekend Trips",
-    date: "Feb 06, 2027",
-    duration: "2N / 3D",
-    frequency: "Weekend getaway",
-    price: "₹3,999",
+    id: "bidiya-desert-camp",
+    title: "Desert Strangers Camp — Bidiya",
+    category: "desert",
+    categoryLabel: "Desert & Mountains",
+    date: "Jan 15, 2027",
+    duration: "1N / 2D",
+    frequency: "Wahiba Sands",
+    price: "30 OMR",
+    seatsLeft: 10,
+    lowSeats: false,
+    image: "assets/past-bidiya-campfire.jpg",
+    imageAlt: "Desert Strangers Camp in Bidiya with tents, campfire, and guitar music under sunset",
+    description:
+      "Head away from the hustle into the Omani desert. Includes transportation, camping tents, breakfast, dinner, tea & snacks, music, and games.",
+    highlights: ["Transport included", "Tents & Meals", "Bonfire & Music"]
+  },
+  {
+    id: "qantab-bioluminescence-camp",
+    title: "Qantab Private Beach Camp",
+    category: "beach",
+    categoryLabel: "Beach & Overnight",
+    date: "Jan 22, 2027",
+    duration: "1N / 2D",
+    frequency: "Qantab, Muscat",
+    price: "18 OMR",
     seatsLeft: 9,
     lowSeats: false,
-    image: "assets/gallery-roadtrip.jpg",
-    imageAlt: "Young travelers smiling along winding mountain roads in Munnar tea plantations",
+    image: "assets/trip-varkala-beach.jpg",
+    imageAlt: "Coastal sunset gathering by the sea with small group of travelers",
     description:
-      "4x4 sunrise drive above the clouds at Kolukkumalai, misty tea-garden walks, and cozy hostel dinners with new friends.",
-    highlights: ["Jeep sunrise", "Road trip", "Weekend"]
+      "Witness shimmering bioluminescent waves at Qantab Private Beach. Includes stay, transportation, breakfast & dinner, music, and beach games.",
+    highlights: ["Private Beach", "Stay & Meals", "Music & Games"]
   },
   {
-    id: "tosh-stargazing-escape",
-    title: "Tosh & Parvati Mid-Week Stargazing",
-    category: "weekday",
-    categoryLabel: "Weekday Escapes",
-    date: "Feb 12, 2027",
-    duration: "4N / 5D",
-    frequency: "Mid-week break",
-    price: "₹7,499",
-    seatsLeft: 4,
+    id: "jebel-akhdar-she-camp",
+    title: "Jebel Akhdar She Camp (Women-Only)",
+    category: "women",
+    categoryLabel: "Women-Only",
+    date: "Jan 29, 2027",
+    duration: "1N / 2D",
+    frequency: "Jebel Akhdar",
+    price: "25 OMR",
+    seatsLeft: 7,
     lowSeats: true,
-    image: "assets/gallery-bonfire.jpg",
-    imageAlt: "Small group of travelers gathered around a mountain bonfire under the Milky Way",
+    image: "assets/past-jebel-akhdar.jpg",
+    imageAlt: "Women travelers camping together on Jebel Akhdar mountain ridge in Oman",
     description:
-      "Skip the weekend crowds. Work-friendly mountain stays, pine-forest hikes, guitar bonfires, and clear Himalayan night skies.",
-    highlights: ["Remote-work friendly", "Stargazing", "Small batch"]
+      "A safe, empowering mountain escape curated for women. Includes breakfast, lunch, dinner, tea & snacks, transport, tent stay, music, and games.",
+    highlights: ["Women-only", "All meals", "Mountain camp"]
   },
   {
-    id: "kodaikanal-pine-retreat",
-    title: "Kodaikanal Pine Forest & Hostel Retreat",
-    category: "weekend",
-    categoryLabel: "Weekend Trips",
-    date: "Feb 21, 2027",
-    duration: "2N / 3D",
-    frequency: "Monthly edition",
-    price: "₹4,299",
-    seatsLeft: 11,
+    id: "ghubra-lake-park-meetup",
+    title: "Strangers One-Day Meet-Up",
+    category: "coffee",
+    categoryLabel: "Coffee & City Meets",
+    date: "Feb 05, 2027",
+    duration: "Half Day",
+    frequency: "Ghubra Lake Park",
+    price: "3 OMR",
+    seatsLeft: 12,
     lowSeats: false,
-    image: "assets/hero-group-trip.jpg",
-    imageAlt: "Group of young travelers laughing at a misty Western Ghats viewpoint",
+    image: "assets/gallery-bonfire.jpg",
+    imageAlt: "Friends gathered together sharing stories, tea, and acoustic music",
     description:
-      "Misty ridge hikes, homemade chocolate tasting, quiet lake mornings, and community-cooked dinners in the hills.",
-    highlights: ["Ages 18–38", "Pine trails", "Community stay"]
+      "Our signature Muscat park hangout! Connect with new people in the city through group games, shared stories, music, and sunset refreshments.",
+    highlights: ["Ghubra Lake Park", "Games & Music", "3 OMR pass"]
   }
 ];
 
 const PAST_PHOTOS = [
   {
-    id: "photo-1",
-    title: "Golden hour above the Western Ghats",
-    location: "Munnar Ridge · Nov 2026",
-    group: "12 strangers · 100% solo signups",
-    category: "mountains",
-    layout: "featured",
-    src: "assets/hero-group-trip.jpg",
-    alt: "Four young travelers laughing together at a misty mountain viewpoint at golden hour"
-  },
-  {
-    id: "photo-2",
-    title: "Winding roads & tea-estate stops",
-    location: "Munnar – Gap Road · Oct 2026",
-    group: "14 travelers · Weekend batch",
-    category: "mountains",
-    layout: "tall",
-    src: "assets/gallery-roadtrip.jpg",
-    alt: "Young travelers smiling together beside a winding tea-plantation road"
-  },
-  {
-    id: "photo-3",
-    title: "Cliffside sunset circle",
-    location: "Varkala North Cliff · Dec 2026",
-    group: "11 travelers · Beach edition",
+    id: "past-1",
+    title: "Qantab Private Beach — National Day Camp",
+    location: "Qantab, Muscat · Nov 27, 2026",
+    group: "Bioluminescent beach camp · Stay, Music & Games",
     category: "beaches",
-    layout: "standard",
-    src: "assets/trip-varkala-beach.jpg",
-    alt: "Group of solo travelers sitting on the Varkala cliff watching the sunset over the sea"
+    layout: "featured",
+    src: "assets/past-qantab-beach.jpg",
+    alt: "Poyivaraam Qantab Private Beach Camp poster and night beach campfire photo"
   },
   {
-    id: "photo-4",
-    title: "First snow walk to Sissu",
-    location: "Manali – Sissu · Dec 2026",
-    group: "15 travelers · Snow batch #08",
-    category: "mountains",
-    layout: "standard",
-    src: "assets/trip-manali-snow.jpg",
-    alt: "Six travelers hiking single-file along a snowy Himalayan ridge"
+    id: "past-2",
+    title: "Jebel Akhdar She Camp",
+    location: "Jebel Akhdar, Oman · Oct 23, 2026",
+    group: "Women-only mountain camp · Poyivaraam × Flamingos",
+    category: "desert",
+    layout: "tall",
+    src: "assets/past-jebel-akhdar.jpg",
+    alt: "Jebel Akhdar She Camp women travelers seated on mountain ridge beside tent"
   },
   {
-    id: "photo-5",
-    title: "Chai, guitar & Milky Way skies",
-    location: "Tosh Valley · Nov 2026",
-    group: "9 travelers · Mid-week escape",
-    category: "nights",
+    id: "past-3",
+    title: "Desert Strangers Camp — Bidiya",
+    location: "Bidiya, Oman · Nov 13, 2026",
+    group: "30 OMR · Tents, Dinner, Transport & Bonfire",
+    category: "desert",
     layout: "standard",
-    src: "assets/gallery-bonfire.jpg",
-    alt: "Eight travelers sharing chai and guitar music around a bonfire under starry skies"
+    src: "assets/past-bidiya-desert.jpg",
+    alt: "Desert Strangers Camp in Bidiya Oman with desert tent and sunset campfire"
   },
   {
-    id: "photo-6",
-    title: "Blue hour at the coffee estate camp",
-    location: "Coorg – Wayanad · Oct 2026",
-    group: "13 travelers · Camp edition",
-    category: "nights",
+    id: "past-4",
+    title: "Bidiya Bonfire & Acoustic Night",
+    location: "Bidiya Sands · Nov 13, 2026",
+    group: "Music, stories & tea under desert skies",
+    category: "meets",
+    layout: "standard",
+    src: "assets/past-bidiya-campfire.jpg",
+    alt: "Strangers gathered around a desert campfire playing guitar in Bidiya"
+  },
+  {
+    id: "past-5",
+    title: "Muscat Coffee & Sunset Chai Meets",
+    location: "Muscat · Weekly Gatherings",
+    group: "6–10 strangers · Icebreakers & real talk",
+    category: "meets",
+    layout: "standard",
+    src: "assets/hero-group-trip.jpg",
+    alt: "Young adults laughing together during a weekend gathering"
+  },
+  {
+    id: "past-6",
+    title: "Ghubra Lake Park One-Day Meet-Up",
+    location: "Ghubra Lake Park, Muscat · Dec 25, 2026",
+    group: "3 OMR · Stories, Games & Music",
+    category: "meets",
     layout: "featured",
     src: "assets/trip-coorg-camp.jpg",
-    alt: "Warmly lit glamping tents and friends around a campfire in a misty forest"
+    alt: "Small group of friends gathered around warm string lights and campfire"
   }
 ];
 
 const VIBE_QUESTIONS = [
   {
-    question: "What scenery recharges you most?",
+    question: "What kind of experience are you in the mood for?",
     options: [
-      { label: "Crisp snow & high mountain ridges", tag: "snow" },
-      { label: "Ocean cliffs & sunset waves", tag: "beach" },
-      { label: "Misty coffee forests & tea trails", tag: "camp" }
+      { label: "A quick 2–3 hour coffee or park meet in Muscat", tag: "coffee" },
+      { label: "An overnight beach party or coastal camp", tag: "beach" },
+      { label: "Desert dunes in Bidiya or mountain air in Jebel Akhdar", tag: "desert" }
     ]
   },
   {
-    question: "How long do you want to escape?",
+    question: "What's your ideal budget & format?",
     options: [
-      { label: "Quick 2N/3D weekend reset", tag: "weekend" },
-      { label: "4–5 days to really unplug", tag: "extended" }
+      { label: "Light & easy (3–10 OMR)", tag: "light" },
+      { label: "All-inclusive overnight camp (18–30 OMR)", tag: "camp" }
     ]
   },
   {
-    question: "Pick your ideal evening with strangers:",
+    question: "Who would you like to travel or meet with?",
     options: [
-      { label: "Acoustic guitar around a forest bonfire", tag: "bonfire" },
-      { label: "Cliffside cafés & ocean breeze", tag: "coast" }
+      { label: "Mixed group of solo travelers (18–38)", tag: "mixed" },
+      { label: "Women-only mountain camp edition", tag: "women" }
     ]
   }
 ];
@@ -234,9 +234,7 @@ function renderEvents(filter = "all") {
   const filtered =
     filter === "all"
       ? UPCOMING_EVENTS
-      : UPCOMING_EVENTS.filter(
-          (ev) => ev.category === filter || (filter === "weekend" && ev.category === "beach")
-        );
+      : UPCOMING_EVENTS.filter((ev) => ev.category === filter);
 
   eventsGrid.innerHTML = filtered
     .map(
@@ -246,7 +244,7 @@ function renderEvents(filter = "all") {
           <img src="${ev.image}" alt="${ev.imageAlt}" loading="lazy" />
           <div class="event-badges">
             <span class="event-category-tag">${ev.categoryLabel}</span>
-            <span class="event-seats-tag ${ev.lowSeats ? "low" : ""}">${ev.seatsLeft} seats left</span>
+            <span class="event-seats-tag ${ev.lowSeats ? "low" : ""}">${ev.seatsLeft} slots left</span>
           </div>
         </div>
         <div class="event-card-body">
@@ -279,7 +277,7 @@ function renderEvents(filter = "all") {
     .join("");
 }
 
-/* Render Past Photos */
+/* Render Past Programs & Photos */
 function renderGallery(filter = "all") {
   currentGalleryList =
     filter === "all" ? [...PAST_PHOTOS] : PAST_PHOTOS.filter((p) => p.category === filter);
@@ -291,7 +289,7 @@ function renderGallery(filter = "all") {
         class="gallery-item ${photo.layout}"
         tabindex="0"
         role="button"
-        aria-label="View photo: ${photo.title}"
+        aria-label="View program: ${photo.title}"
         data-photo-index="${idx}"
       >
         <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
@@ -310,7 +308,7 @@ function populateBookingSelect() {
   const options = UPCOMING_EVENTS.map(
     (ev) => `<option value="${ev.id}">${ev.title} (${ev.date} · ${ev.price})</option>`
   );
-  options.push(`<option value="corporate-custom">Corporate / Custom Group Trip</option>`);
+  options.push(`<option value="custom-group">Corporate / Custom Group Trip in Oman</option>`);
   bookingTripSelect.innerHTML = options.join("");
 }
 
@@ -335,9 +333,9 @@ function closeBookingModal() {
 function updateBookingSummary() {
   const selected = UPCOMING_EVENTS.find((ev) => ev.id === bookingTripSelect.value);
   if (selected) {
-    bookingTripSummary.textContent = `${selected.date} · ${selected.duration} · ${selected.price} · ${selected.seatsLeft} seats left`;
+    bookingTripSummary.textContent = `${selected.date} · ${selected.frequency} · ${selected.price} · ${selected.seatsLeft} slots left`;
   } else {
-    bookingTripSummary.textContent = "Custom group itinerary for teams, startups & friend circles.";
+    bookingTripSummary.textContent = "Custom group itinerary for teams, friends & communities in Oman.";
   }
 }
 
@@ -398,18 +396,20 @@ function renderVibeStep() {
       )
       .join("");
   } else {
-    const scenery = vibeAnswers[0];
-    const length = vibeAnswers[1];
-    let matchedId = "wayanad-coorg-camp";
+    const experience = vibeAnswers[0];
+    const budget = vibeAnswers[1];
+    const groupPref = vibeAnswers[2];
+    let matchedId = "muscat-coffee-meet";
 
-    if (scenery === "snow" && length === "extended") matchedId = "manali-sissu-kasol";
-    else if (scenery === "snow") matchedId = "tosh-stargazing-escape";
-    else if (scenery === "beach") matchedId = "varkala-cliff-escape";
-    else if (length === "weekend") matchedId = "munnar-tea-trail";
+    if (groupPref === "women") matchedId = "jebel-akhdar-she-camp";
+    else if (experience === "beach" && budget === "light") matchedId = "new-year-night-2027";
+    else if (experience === "beach") matchedId = "qantab-bioluminescence-camp";
+    else if (experience === "desert") matchedId = "bidiya-desert-camp";
+    else if (experience === "coffee") matchedId = "muscat-coffee-meet";
 
     const trip = UPCOMING_EVENTS.find((ev) => ev.id === matchedId) || UPCOMING_EVENTS[0];
 
-    progressEl.textContent = "Your Match";
+    progressEl.textContent = "Your Oman Match";
     questionEl.hidden = true;
     optionsEl.hidden = true;
     resultEl.hidden = false;
@@ -417,9 +417,9 @@ function renderVibeStep() {
       <div class="matcher-result-card">
         <h4>${trip.title}</h4>
         <p>${trip.description}</p>
-        <p><strong>${trip.date}</strong> · ${trip.duration} · ${trip.price} (${trip.seatsLeft} seats left)</p>
+        <p><strong>${trip.date}</strong> · ${trip.frequency} · ${trip.price} (${trip.seatsLeft} slots left)</p>
         <div class="matcher-result-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-open-booking="${trip.id}">Book This Trip</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-booking="${trip.id}">Book This Spot</button>
           <button type="button" class="btn btn-secondary btn-sm" id="matcher-reset-btn">Try Again</button>
         </div>
       </div>
@@ -517,7 +517,7 @@ bookingForm.addEventListener("submit", (e) => {
   }
   const name = document.getElementById("booking-name").value.trim();
   const tripLabel = bookingTripSelect.options[bookingTripSelect.selectedIndex].text;
-  bookingConfirmationText.textContent = `Thanks, ${name}! We've reserved a provisional spot for ${tripLabel}. Our trip captain will message you on WhatsApp within 2 hours.`;
+  bookingConfirmationText.textContent = `Thanks, ${name}! We've reserved a provisional slot for ${tripLabel}. Team Poyivaraam will reach out on WhatsApp (+968 7128 4722) shortly.`;
   bookingForm.hidden = true;
   bookingConfirmation.hidden = false;
   bookingForm.reset();
@@ -559,7 +559,7 @@ newsletterForm.addEventListener("submit", (e) => {
     newsletterFeedback.textContent = "Please enter a valid email address.";
     return;
   }
-  newsletterFeedback.textContent = `You're on the list (${val}). We'll ping you before the next trip drops!`;
+  newsletterFeedback.textContent = `You're on the list (${val}). We'll ping you before the next Oman meet or camp drops!`;
   newsletterForm.reset();
 });
 

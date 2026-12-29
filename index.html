@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poyivaraam — Travel with Strangers, Leave with Friends</title>
-  <meta name="description" content="Curated small-group trips for solo travelers and young adults (18–38). Explore upcoming weekend getaways, snow treks, beach escapes, and past trip memories with Poyivaraam." />
+  <title>Poyivaraam Oman — Travel &amp; Coffee Meets with Strangers</title>
+  <meta name="description" content="Oman's curated community for solo travelers and young adults (18–38). Join Muscat coffee meets, one-day park hangouts, desert camps in Bidiya, and beach camps across Oman." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' stroke='%23FF5A36' stroke-width='2'/%3E%3Cpath d='M15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5L15.5 8.5Z' fill='%23FF5A36'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,7 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <a href="#events" class="nav-link">Upcoming Events</a>
-        <a href="#photos" class="nav-link">Past Photos</a>
+        <a href="#photos" class="nav-link">Past Programs</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#about" class="nav-link">Who We Are</a>
         <a href="#faqs" class="nav-link">FAQs</a>
@@ -37,7 +37,7 @@
 
       <div class="header-actions">
         <button type="button" class="btn btn-primary btn-sm" id="header-book-btn" data-open-booking="">
-          Join a Trip
+          Join a Meet / Trip
         </button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
@@ -49,11 +49,11 @@
     <!-- Mobile Nav Drawer -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#events" class="mobile-nav-link">Upcoming Events</a>
-      <a href="#photos" class="mobile-nav-link">Past Photos</a>
+      <a href="#photos" class="mobile-nav-link">Past Programs</a>
       <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
       <a href="#about" class="mobile-nav-link">Who We Are</a>
       <a href="#faqs" class="mobile-nav-link">FAQs</a>
-      <button type="button" class="btn btn-primary mobile-nav-cta" data-open-booking="">Join a Trip</button>
+      <button type="button" class="btn btn-primary mobile-nav-cta" data-open-booking="">Join a Meet / Trip</button>
     </div>
   </header>
 
@@ -62,29 +62,29 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">Come Solo · Leave with Friends</p>
+          <p class="eyebrow">Oman · Come as Strangers, Leave as Friends</p>
           <h1 class="hero-title">
-            Travel with strangers.<br />
-            <em>Come back</em> with your people.
+            Coffee meets &amp; desert camps.<br />
+            <em>Find your crew</em> in Oman.
           </h1>
           <p class="hero-subtitle">
-            Curated small-group trips for solo travelers, young professionals, and curious minds aged 18–38. Groups of 8–15 people. No scripted tours, no family packages—just raw, authentic adventures built for real connection.
+            From cozy Muscat coffee meets and one-day park hangouts to overnight stranger camps in Bidiya, Qantab, and Jebel Akhdar. Curated small groups for adults 18–38 across Oman.
           </p>
 
           <div class="hero-cta-group">
-            <a href="#events" class="btn btn-primary" id="hero-explore-btn">Explore Upcoming Trips</a>
-            <a href="#photos" class="btn btn-secondary" id="hero-photos-btn">See Past Photos</a>
+            <a href="#events" class="btn btn-primary" id="hero-explore-btn">Explore Upcoming Events</a>
+            <a href="#photos" class="btn btn-secondary" id="hero-photos-btn">Recent Programs</a>
           </div>
 
           <div class="hero-stats" aria-label="Community statistics">
             <div class="stat-item">
               <span class="stat-number">500+</span>
-              <span class="stat-label">Travelers joined</span>
+              <span class="stat-label">Members in Oman</span>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="stat-item">
               <span class="stat-number">50+</span>
-              <span class="stat-label">Trips completed</span>
+              <span class="stat-label">Camps &amp; coffee meets</span>
             </div>
             <div class="stat-divider" aria-hidden="true"></div>
             <div class="stat-item">
@@ -98,16 +98,16 @@
           <div class="hero-photo-frame">
             <img
               src="assets/hero-group-trip.jpg"
-              alt="Young solo travelers laughing together at a misty mountain viewpoint during golden hour"
+              alt="Young travelers in Oman laughing together at a mountain viewpoint during golden hour"
               class="hero-img"
               width="1200"
               height="675"
             />
           </div>
           <div class="hero-floating-card">
-            <span class="floating-card-label">Next Departure</span>
-            <strong class="floating-card-title">Manali – Sissu – Kasol</strong>
-            <span class="floating-card-meta">Jan 07, 2027 · 16 seats left · ₹5,999</span>
+            <span class="floating-card-label">Next Event</span>
+            <strong class="floating-card-title">New Year Night 2027 · Barka Sawadi</strong>
+            <span class="floating-card-meta">Dec 31, 2026 · 10 OMR · Campfire &amp; Music</span>
           </div>
         </div>
       </div>
@@ -166,33 +166,32 @@
         </div>
 
         <!-- Category Filter Bar -->
-        <div class="filter-bar" role="tablist" aria-label="Filter upcoming trips by category" id="events-filter-bar">
-          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Trips</button>
-          <button type="button" class="filter-pill" data-filter="weekend" role="tab" aria-selected="false">Weekend Trips</button>
-          <button type="button" class="filter-pill" data-filter="snow" role="tab" aria-selected="false">Snow Trips</button>
-          <button type="button" class="filter-pill" data-filter="beach" role="tab" aria-selected="false">Beach &amp; Cliffs</button>
-          <button type="button" class="filter-pill" data-filter="camp" role="tab" aria-selected="false">Hostels &amp; Camps</button>
-          <button type="button" class="filter-pill" data-filter="weekday" role="tab" aria-selected="false">Weekday Escapes</button>
+        <div class="filter-bar" role="tablist" aria-label="Filter upcoming events by category" id="events-filter-bar">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Events</button>
+          <button type="button" class="filter-pill" data-filter="coffee" role="tab" aria-selected="false">Coffee &amp; City Meets</button>
+          <button type="button" class="filter-pill" data-filter="beach" role="tab" aria-selected="false">Beach &amp; Overnight</button>
+          <button type="button" class="filter-pill" data-filter="desert" role="tab" aria-selected="false">Desert &amp; Mountains</button>
+          <button type="button" class="filter-pill" data-filter="women" role="tab" aria-selected="false">Women-Only</button>
         </div>
 
-        <!-- Events Grid (populated & filterable via script.js, with semantic fallback) -->
+        <!-- Events Grid (populated & filterable via script.js) -->
         <div class="events-grid" id="events-grid"></div>
       </div>
     </section>
 
-    <!-- Past Photos & Memories Gallery -->
+    <!-- Past Programs & Memories Gallery -->
     <section class="section section-surface" id="photos">
       <div class="container">
         <div class="section-header split">
           <div>
-            <p class="eyebrow">Past Photos &amp; Memories</p>
-            <h2 class="section-title">Real frames from past trips</h2>
+            <p class="eyebrow">Recent Programs &amp; Photos</p>
+            <h2 class="section-title">Moments from our Oman gatherings</h2>
           </div>
-          <div class="filter-bar gallery-filters" role="tablist" aria-label="Filter past photos" id="gallery-filter-bar">
-            <button type="button" class="filter-pill active" data-gallery-filter="all" role="tab" aria-selected="true">All Photos</button>
-            <button type="button" class="filter-pill" data-gallery-filter="mountains" role="tab" aria-selected="false">Mountains</button>
-            <button type="button" class="filter-pill" data-gallery-filter="beaches" role="tab" aria-selected="false">Coast &amp; Cliffs</button>
-            <button type="button" class="filter-pill" data-gallery-filter="nights" role="tab" aria-selected="false">Bonfires &amp; Camps</button>
+          <div class="filter-bar gallery-filters" role="tablist" aria-label="Filter past programs" id="gallery-filter-bar">
+            <button type="button" class="filter-pill active" data-gallery-filter="all" role="tab" aria-selected="true">All Programs</button>
+            <button type="button" class="filter-pill" data-gallery-filter="desert" role="tab" aria-selected="false">Desert &amp; Mountains</button>
+            <button type="button" class="filter-pill" data-gallery-filter="beaches" role="tab" aria-selected="false">Beaches &amp; Coast</button>
+            <button type="button" class="filter-pill" data-gallery-filter="meets" role="tab" aria-selected="false">Bonfires &amp; Meets</button>
           </div>
         </div>
 
@@ -265,31 +264,31 @@
         <div class="stories-grid">
           <blockquote class="story-card">
             <p class="story-quote">
-              “I signed up for the Varkala weekend completely nervous because I knew zero people. By Saturday night on the cliff, it felt like we'd known each other for years. Four of us already booked Manali together.”
+              “I joined the Ghubra Lake Park meet-up in Muscat knowing nobody. Within an hour we were laughing over games and karak—now I never miss a weekend camp.”
             </p>
             <footer class="story-author">
-              <strong>Ananya R.</strong>
-              <span>Product Designer · Kochi</span>
+              <strong>Fathima N.</strong>
+              <span>Architect · Muscat</span>
             </footer>
           </blockquote>
 
           <blockquote class="story-card">
             <p class="story-quote">
-              “Moved to Bangalore for work and my weekends were just scrolling. Poyivaraam's Coorg forest camp got me out of my shell—real conversations around a bonfire, zero awkwardness.”
+              “The Bidiya Desert Strangers Camp was unreal. Sitting around the bonfire with strangers under the Omani desert stars felt like a movie.”
             </p>
             <footer class="story-author">
-              <strong>Karthik M.</strong>
-              <span>Software Engineer · Bengaluru</span>
+              <strong>Rohan K.</strong>
+              <span>Engineer · Sohar</span>
             </footer>
           </blockquote>
 
           <blockquote class="story-card">
             <p class="story-quote">
-              “The group size of 12 is the sweet spot. Everyone actually talks to everyone, the stays are aesthetic and clean, and the trip captain feels like a friend rather than a guide.”
+              “Between the quick Muscat coffee meets and the Jebel Akhdar She Camp, Poyivaraam gave me a real friend circle in Oman.”
             </p>
             <footer class="story-author">
-              <strong>Meera S.</strong>
-              <span>Architect · Chennai</span>
+              <strong>Salma A.</strong>
+              <span>Designer · Al Mouj, Muscat</span>
             </footer>
           </blockquote>
         </div>
@@ -301,45 +300,45 @@
       <div class="container faq-layout">
         <div class="faq-intro">
           <p class="eyebrow">Frequently Asked Questions</p>
-          <h2 class="section-title">Everything you need to know before packing</h2>
+          <h2 class="section-title">Everything you need to know before showing up</h2>
           <p class="section-desc">
-            Still wondering how a trip with strangers works? Here are the honest answers.
+            Still wondering how a coffee meet or stranger camp in Oman works? Here are the honest answers.
           </p>
         </div>
 
         <div class="faq-list" id="faq-list">
           <details class="faq-item" open>
-            <summary class="faq-question">What's included when I book a Poyivaraam trip?</summary>
+            <summary class="faq-question">What's included in a Poyivaraam camp or meet-up?</summary>
             <div class="faq-answer">
-              <p>We handle curated stays (boutique hostels or forest camps), local group transport from the pickup hub, guided experiences/treks, bonfire nights, and a dedicated trip captain. Meals outside included breakfasts/dinners and personal expenses are pay-as-you-go so you have freedom to explore local cafés.</p>
+              <p>For overnight stranger camps (like Bidiya Desert, Qantab Beach, or Jebel Akhdar), we include transportation, tented stay, breakfast &amp; dinner, music nights, campfire, and group games. For Muscat coffee meets &amp; one-day park hangouts, your 3 OMR pass covers curated games, icebreakers, and community hosting.</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">Is it safe for solo travelers and solo women?</summary>
+            <summary class="faq-question">Is it safe for solo travelers and women?</summary>
             <div class="faq-answer">
-              <p>Yes—over 60% of our travelers are solo women. Every traveler's profile is verified before confirmation, we maintain balanced group ratios, stay only at vetted properties, and our trip captains stay with the group throughout the journey.</p>
+              <p>Yes—we also host dedicated women-only editions like the Jebel Akhdar She Camp. All participants are verified before confirmation, groups are kept intimate, and our team captains stay with the group throughout.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">How are groups formed and what's the age limit?</summary>
             <div class="faq-answer">
-              <p>Our trips are strictly for adults aged 18–38. Groups are kept intimate (8–15 people) so nobody gets lost in a crowd. We introduce everyone on a private WhatsApp group 48 hours before departure.</p>
+              <p>Our events are curated for adults aged 18–38 living in or visiting Oman. Groups are kept small (8–15 people for trips, 6–10 for coffee meets) so everyone actually connects.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">Can I join with a friend or my partner?</summary>
             <div class="faq-answer">
-              <p>Of course! You can join solo or bring a friend—just keep an open mind to mingle with the rest of the table and van so everyone feels included.</p>
+              <p>Of course! You can join solo or bring a friend—just keep an open mind to mingle with the rest of the group so everyone feels included.</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary class="faq-question">What about corporate or custom group offsites?</summary>
+            <summary class="faq-question">How do I book or ask questions on WhatsApp?</summary>
             <div class="faq-answer">
-              <p>We also host custom weekend offsites and team retreats for startups and remote teams. Use the booking form and mention "Corporate Custom Trip" to get a tailored itinerary.</p>
+              <p>Click "Book Spot" on any event or message Team Poyivaraam directly on WhatsApp at +968 7128 4722 or +968 7735 4722 (India: +91 79079 79781).</p>
             </div>
           </details>
         </div>
@@ -351,9 +350,9 @@
       <div class="container newsletter-box">
         <div class="newsletter-content">
           <p class="eyebrow">Stay Updated</p>
-          <h2 class="section-title">First dibs on new departures</h2>
+          <h2 class="section-title">First dibs on Oman meets &amp; camps</h2>
           <p class="section-desc">
-            Get notified when new weekend drops, snow treks, and secret trips go live—before seats fill up.
+            Get notified when new Muscat coffee meets, desert camps, and beach nights go live—before slots fill up.
           </p>
         </div>
         <form class="newsletter-form" id="newsletter-form" novalidate>
@@ -381,43 +380,45 @@
           <span class="brand-name">poyivaraam</span>
         </a>
         <p class="footer-tagline">
-          Come solo. Leave with friends. Curated small-group travel for adults 18–38 across mountains, coasts, and forest camps.
+          Travel with Asif Ali · Come as strangers, leave as friends. Small-group coffee meets, desert camps, and coastal escapes across Oman.
         </p>
       </div>
 
       <div class="footer-col">
         <h4>Explore</h4>
         <ul>
-          <li><a href="#events">Upcoming Trips</a></li>
-          <li><a href="#photos">Past Photos</a></li>
+          <li><a href="#events">Upcoming Events</a></li>
+          <li><a href="#photos">Recent Programs</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
           <li><a href="#about">Who We Are</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Categories</h4>
+        <h4>Formats</h4>
         <ul>
-          <li><a href="#events" data-footer-filter="weekend">Weekend Trips</a></li>
-          <li><a href="#events" data-footer-filter="snow">Snow Trips</a></li>
-          <li><a href="#events" data-footer-filter="beach">Beach &amp; Cliffs</a></li>
-          <li><a href="#events" data-footer-filter="camp">Hostels &amp; Camps</a></li>
+          <li><a href="#events" data-footer-filter="coffee">Coffee &amp; City Meets</a></li>
+          <li><a href="#events" data-footer-filter="beach">Beach &amp; Overnight</a></li>
+          <li><a href="#events" data-footer-filter="desert">Desert &amp; Mountains</a></li>
+          <li><a href="#events" data-footer-filter="women">Women-Only Camps</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>Contact (Oman &amp; India)</h4>
         <ul>
-          <li><a href="mailto:hello@poyivaraam.in">hello@poyivaraam.in</a></li>
-          <li><a href="tel:+919914775720">+91 99147 75720</a></li>
-          <li><span>Kochi · Bengaluru · Manali</span></li>
+          <li><a href="mailto:asifali@poyivaraam.com">asifali@poyivaraam.com</a></li>
+          <li><a href="tel:+96871284722">+968 7128 4722</a></li>
+          <li><a href="tel:+96877354722">+968 7735 4722</a></li>
+          <li><a href="tel:+917907979781">India: +91 79079 79781</a></li>
+          <li><span>Muscat · Barka · Bidiya · Jebel Akhdar</span></li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2026 Poyivaraam. All rights reserved.</p>
-      <p class="footer-note">Made for solo travelers &amp; curious souls.</p>
+      <p>&copy; 2026 Poyivaraam (poyivaraam.com). All rights reserved.</p>
+      <p class="footer-note">Oman's stranger travel &amp; coffee meet community.</p>
     </div>
   </footer>
 
