@@ -245,13 +245,16 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   color: var(--text-primary);
 }
 
-.brand-mark {
-  display: inline-flex;
-  color: var(--accent-coral);
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
 }
 
 .brand-name {
