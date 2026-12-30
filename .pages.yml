@@ -1,0 +1,40 @@
+# Editor form for https://pagescms.org
+media:
+  input: assets/events
+  output: assets/events
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: events
+    label: Events
+    type: file
+    path: events.json
+    format: json
+    fields:
+      - name: events
+        label: Events
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: start
+            label: Starts (Oman time)
+            type: date
+            required: true
+            options: { time: true, format: "yyyy-MM-dd'T'HH:mm" }
+          - name: end
+            label: Ends (Oman time)
+            type: date
+            required: true
+            options: { time: true, format: "yyyy-MM-dd'T'HH:mm" }
+          - { name: location, label: Location, type: string, required: true }
+          - { name: price, label: "Price per person (e.g. 10 OMR)", type: string, required: true }
+          - name: status
+            label: Booking status
+            type: select
+            required: true
+            default: Open
+            options: { values: [Open, Almost Full, Fully Booked] }
+          - { name: poster, label: Poster, type: image }
+          - { name: description, label: Description, type: text }
+          - { name: inclusions, label: "What's included", type: string, list: true }

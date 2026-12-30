@@ -10,17 +10,28 @@ Official website for **Poyivaraam** (`@poyivaraam.com_` · CR NO: 1609915) — a
 
 ## Features
 
-- **Upcoming Events**: Single-array configuration (`EVENTS` in `script.js`) with live countdown timer, booking status badges (`Open`, `Almost Full`, `Fully Booked`), automatic expiry handling, empty-state fallback, and direct `api.whatsapp.com/send` booking links.
+- **Upcoming Events**: Events from `events.json` with live countdown timer, booking status badges (`Open`, `Almost Full`, `Fully Booked`), automatic expiry after the end time, empty-state fallback, and direct `api.whatsapp.com/send` booking links.
 - **Community Moments**: Custom-designed WebP Instagram cards (`INSTAGRAM_POSTS` in `script.js`) linked directly to `@poyivaraam.com_` posts without heavy third-party embed scripts.
 - **SEO & Social Sharing**: Complete favicon set (`favicon.ico`, `favicon.svg`, `16x16`, `32x32`, `apple-touch-icon.png`), Open Graph & Twitter/X cards (`assets/og-image.jpg` 1200×630), `Organization` JSON-LD, `robots.txt`, `sitemap.xml`, and custom `404.html`.
 - **Performance & Accessibility**: WebP assets, `fetchpriority="high"` hero image, lazy-loaded below-the-fold images with explicit dimensions, reduced-motion support, keyboard navigation, and a scroll-to-top button.
 
-## Updating Events & Instagram Posts
+## Adding or Changing Events (no code)
 
-All dynamic content lives at the top of `script.js`:
+1. Open [app.pagescms.org](https://app.pagescms.org), sign in and choose this project.
+2. Open **Events**, then add an event or edit an existing one.
+3. Fill in the fields and upload the poster (portrait, 4:5 works best). Times are Oman time.
+4. Press **Save**. The site updates after GitHub Pages rebuilds, usually within a few minutes.
 
-- **Events (`EVENTS`)**: Update `title`, `date`, `dateISO` (e.g. `2026-12-31T18:00:00+04:00`), `location`, `price`, `status` (`"Open"`, `"Almost Full"`, or `"Fully Booked"`), `poster`, `inclusions`, and `whatsappUrl`. Events whose `dateISO` has passed are automatically archived.
-- **Instagram (`INSTAGRAM_POSTS`)**: Update `url`, `thumb` (WebP in `assets/`), `width`, `height`, `title`, `meta`, and `alt`.
+The site shows one event: the earliest one that has not ended yet. When it ends, the next one appears by itself. With no upcoming event, visitors see a "Get Notified on WhatsApp" message.
+
+### First-time setup (repository owner, once)
+
+1. Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and give it access to this repository only.
+2. Open the project, go to **Collaborators**, choose **Invite collaborator** and enter the client's email. They do not need a GitHub account.
+
+## Updating Instagram Cards
+
+Edit `INSTAGRAM_POSTS` at the top of `script.js`: `url`, `thumb` (WebP in `assets/`), `width`, `height`, `title`, `meta` and `alt`.
 
 ## Project Structure
 
@@ -28,11 +39,13 @@ All dynamic content lives at the top of `script.js`:
 ├── index.html          # Main landing page with SEO, Open Graph & JSON-LD
 ├── 404.html            # Custom 404 page
 ├── styles.css          # Editorial stylesheet & responsive layout
-├── script.js           # Events, Instagram cards, countdown & UX scripts
+├── script.js           # Event display, Instagram cards, countdown & UX scripts
+├── events.json         # Event details (edited through Pages CMS)
+├── .pages.yml          # Pages CMS editor form definition
 ├── robots.txt          # Search engine crawl rules
 ├── sitemap.xml         # Sitemap for GitHub Pages
 ├── favicon.*           # Multi-size ico, svg, png & apple-touch-icon
-└── assets/             # WebP photos, poster, logo & 1200x630 og-image.jpg
+└── assets/             # Photos, logo, og-image.jpg; event posters in assets/events/
 ```
 
 ## Local Preview

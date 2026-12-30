@@ -2,34 +2,9 @@
    Poyivaraam — Events, Custom Instagram Cards & UX Script
    ========================================================================== */
 
-/* Easy-to-update Events List (Oman Time UTC+4) */
-const EVENTS = [
-  {
-    title: "Poyivaraam – New Year Night 2027",
-    date: "31 December 2026",
-    dateISO: "2026-12-31T18:00:00+04:00",
-    location: "Barka Sawadi, Oman",
-    price: "10 OMR",
-    status: "Open", // "Open" | "Almost Full" | "Fully Booked"
-    poster: "assets/new-year-night-poster.webp",
-    posterWidth: 719,
-    posterHeight: 900,
-    posterAlt: "Poyivaraam New Year Night 2027 official event poster at Barka Sawadi, Oman",
-    description:
-      "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together.",
-    inclusions: [
-      "Music Night",
-      "Delicious Dinner",
-      "Fun Games",
-      "Pool Activities",
-      "Surprise Gifts",
-      "Refreshments Areas",
-      "Campfire"
-    ],
-    whatsappUrl:
-      "https://api.whatsapp.com/send?phone=96871284722&text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20book%20New%20Year%20Night%202027%20at%20Barka%20Sawadi!"
-  }
-];
+/* Events live in events.json (edited through Pages CMS, see README).
+   All times are Oman time (UTC+4). */
+const WHATSAPP_NUMBER = "96871284722";
 
 /* Single Array of Instagram Posts & Custom Card Metadata */
 const INSTAGRAM_POSTS = [
@@ -81,8 +56,27 @@ const INSTAGRAM_POSTS = [
 ];
 
 /* Helpers */
-function getCountdownParts(dateISO) {
-  const diff = new Date(dateISO).getTime() - Date.now();
+function escapeHtml(value) {
+  const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => map[ch]);
+}
+
+/* "2026-12-31T18:00" is read as Oman time, wherever the visitor is */
+function toTime(value) {
+  return new Date(`${String(value ?? "").slice(0, 16)}:00+04:00`).getTime();
+}
+
+function formatDate(time) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Muscat"
+  }).format(time);
+}
+
+function getCountdownParts(startTime) {
+  const diff = startTime - Date.now();
   if (diff <= 0) return null;
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -97,14 +91,17 @@ function getStatusClass(status) {
   return "status-open";
 }
 
-/* Render Upcoming Event (filters out expired events automatically) */
-function renderUpcomingEvent() {
+/* Render the next event. It stays visible until its end time. */
+let countdownTimer;
+
+function renderUpcomingEvent(events) {
   const container = document.getElementById("upcoming-event-container");
   if (!container) return;
+  clearInterval(countdownTimer);
 
   const now = Date.now();
-  const upcoming = EVENTS.filter((ev) => new Date(ev.dateISO).getTime() > now);
-  const completedCount = EVENTS.length - upcoming.length;
+  const timed = events.map((ev) => ({ ...ev, startTime: toTime(ev.start), endTime: toTime(ev.end) }));
+  const upcoming = timed.filter((ev) => ev.endTime > now).sort((a, b) => a.startTime - b.startTime);
 
   if (upcoming.length === 0) {
     container.innerHTML = `
@@ -112,11 +109,11 @@ function renderUpcomingEvent() {
         <p class="eyebrow">Stay Tuned</p>
         <h3 class="upcoming-title">Next gathering is being planned</h3>
         <p class="upcoming-desc">
-          ${completedCount > 0 ? "Our recent event has been completed. " : ""}New camps and coffee meets are announced first on WhatsApp and Instagram.
+          New camps and coffee meets are announced first on WhatsApp and Instagram.
         </p>
         <div class="upcoming-empty-actions">
           <a
-            href="https://api.whatsapp.com/send?phone=96871284722&text=Hi%20Poyivaraam%2C%20please%20notify%20me%20about%20the%20next%20upcoming%20event!"
+            href="https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent("Hi Poyivaraam, please notify me about the next upcoming event!")}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
@@ -138,33 +135,40 @@ function renderUpcomingEvent() {
   }
 
   const ev = upcoming[0];
-  const countdown = getCountdownParts(ev.dateISO);
-  const isBookedOut = ev.status.toLowerCase() === "fully booked";
+  const countdown = getCountdownParts(ev.startTime);
+  const status = ev.status || "Open";
+  const isBookedOut = status.toLowerCase() === "fully booked";
   const ctaText = isBookedOut ? "Join Waitlist on WhatsApp" : "Book on WhatsApp";
+  const message = `Hi Poyivaraam, I would like to book ${ev.title} at ${ev.location}!`;
+  const poster = String(ev.poster || "").replace(/^\//, "");
 
   container.innerHTML = `
     <article class="upcoming-card">
+      ${
+        poster
+          ? `
       <div class="upcoming-posters">
         <img
-          src="${ev.poster}"
-          alt="${ev.posterAlt}"
-          width="${ev.posterWidth}"
-          height="${ev.posterHeight}"
+          src="${escapeHtml(encodeURI(poster))}"
+          alt="${escapeHtml(`${ev.title} event poster`)}"
           loading="lazy"
           decoding="async"
         />
       </div>
+      `
+          : ""
+      }
       <div class="upcoming-body">
         <div class="upcoming-top-row">
           <div class="upcoming-meta">
-            <span>${ev.date}</span>
+            <span>${formatDate(ev.startTime)}</span>
             <span>·</span>
-            <span>${ev.location}</span>
+            <span>${escapeHtml(ev.location)}</span>
           </div>
-          <span class="event-status-badge ${getStatusClass(ev.status)}">${ev.status}</span>
+          <span class="event-status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span>
         </div>
-        <h3 class="upcoming-title">${ev.title}</h3>
-        <p class="upcoming-desc">${ev.description}</p>
+        <h3 class="upcoming-title">${escapeHtml(ev.title)}</h3>
+        <p class="upcoming-desc">${escapeHtml(ev.description)}</p>
         ${
           countdown
             ? `
@@ -177,18 +181,22 @@ function renderUpcomingEvent() {
             </div>
           </div>
         `
-            : ""
+            : `
+          <div class="event-countdown">
+            <span class="countdown-label">Happening now</span>
+          </div>
+        `
         }
         <div class="upcoming-inclusions">
-          ${ev.inclusions.map((item) => `<span class="inclusion-chip">${item}</span>`).join("")}
+          ${(ev.inclusions || []).map((item) => `<span class="inclusion-chip">${escapeHtml(item)}</span>`).join("")}
         </div>
         <div class="upcoming-footer">
           <div class="upcoming-price">
-            <span class="price-value">${ev.price}</span>
+            <span class="price-value">${escapeHtml(ev.price)}</span>
             <span class="price-note">per person</span>
           </div>
           <a
-            href="${ev.whatsappUrl}"
+            href="https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
@@ -200,19 +208,30 @@ function renderUpcomingEvent() {
     </article>
   `;
 
-  if (countdown) {
-    setInterval(() => {
-      const next = getCountdownParts(ev.dateISO);
-      if (!next) {
-        renderUpcomingEvent();
-        return;
-      }
-      const cdEl = document.getElementById("event-countdown");
-      if (!cdEl) return;
-      cdEl.querySelector('[data-cd="days"]').textContent = next.days;
-      cdEl.querySelector('[data-cd="hours"]').textContent = next.hours;
-      cdEl.querySelector('[data-cd="mins"]').textContent = next.mins;
-    }, 60000);
+  countdownTimer = setInterval(() => {
+    const next = getCountdownParts(ev.startTime);
+    // Redraw when the event starts, and again when it ends
+    if (Date.now() >= ev.endTime || (countdown && !next)) {
+      renderUpcomingEvent(events);
+      return;
+    }
+    const cdEl = document.getElementById("event-countdown");
+    if (!next || !cdEl) return;
+    cdEl.querySelector('[data-cd="days"]').textContent = next.days;
+    cdEl.querySelector('[data-cd="hours"]').textContent = next.hours;
+    cdEl.querySelector('[data-cd="mins"]').textContent = next.mins;
+  }, 60000);
+}
+
+async function loadEvents() {
+  try {
+    const response = await fetch("events.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    renderUpcomingEvent(data.events || []);
+  } catch (error) {
+    console.error("Could not load events.json", error);
+    renderUpcomingEvent([]);
   }
 }
 
@@ -348,6 +367,9 @@ function initRevealAnimations() {
 }
 
 /* Init */
-renderUpcomingEvent();
+const yearEl = document.getElementById("current-year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+loadEvents();
 renderInstagramPosts();
 initRevealAnimations();
