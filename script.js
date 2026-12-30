@@ -91,6 +91,101 @@ function getStatusClass(status) {
   return "status-open";
 }
 
+/* Poster images. Two or more become a swipeable carousel. */
+function renderGallery(ev) {
+  const images = (ev.images || []).filter(Boolean);
+  if (images.length === 0) return "";
+
+  const slides = images
+    .map((src, i) => {
+      const label = images.length > 1 ? `${ev.title} image ${i + 1} of ${images.length}` : `${ev.title} poster`;
+      return `<img src="${escapeHtml(encodeURI(String(src).replace(/^\//, "")))}" alt="${escapeHtml(label)}" loading="lazy" decoding="async" />`;
+    })
+    .join("");
+
+  if (images.length === 1) return `<div class="gallery"><div class="gallery-track">${slides}</div></div>`;
+
+  return `
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="${escapeHtml(ev.title)} images">${slides}</div>
+      <button type="button" class="gallery-btn gallery-prev" aria-label="Previous image" disabled>&#8249;</button>
+      <button type="button" class="gallery-btn gallery-next" aria-label="Next image">&#8250;</button>
+      <div class="gallery-dots" aria-hidden="true">
+        ${images.map((_, i) => `<span class="gallery-dot${i === 0 ? " is-active" : ""}"></span>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function initGalleries(root) {
+  root.querySelectorAll(".gallery").forEach((gallery) => {
+    const track = gallery.querySelector(".gallery-track");
+    const prev = gallery.querySelector(".gallery-prev");
+    const next = gallery.querySelector(".gallery-next");
+    if (!prev || !next) return;
+    const dots = gallery.querySelectorAll(".gallery-dot");
+
+    const move = (step) => track.scrollBy({ left: step * track.clientWidth });
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((dot, i) => dot.classList.toggle("is-active", i === index));
+        prev.disabled = index === 0;
+        next.disabled = index === dots.length - 1;
+      },
+      { passive: true }
+    );
+  });
+}
+
+/* Ended events move here by themselves, newest first */
+const PAST_PAGE_SIZE = 8;
+let pastVisible = PAST_PAGE_SIZE;
+
+function renderPastEvents(events) {
+  const section = document.getElementById("past-events");
+  const grid = document.getElementById("past-events-grid");
+  const moreBtn = document.getElementById("past-events-more");
+  if (!section || !grid || !moreBtn) return;
+
+  const now = Date.now();
+  const past = events
+    .filter((ev) => toTime(ev.end) <= now)
+    .sort((a, b) => toTime(b.start) - toTime(a.start));
+
+  section.hidden = past.length === 0;
+  document.querySelectorAll('a[href="#past-events"]').forEach((link) => {
+    link.hidden = past.length === 0;
+  });
+
+  grid.innerHTML = past
+    .slice(0, pastVisible)
+    .map(
+      (ev) => `
+      <article class="past-card">
+        ${renderGallery(ev)}
+        <div class="past-body">
+          <p class="past-meta">${formatDate(toTime(ev.start))} · ${escapeHtml(ev.location)}</p>
+          <h3 class="past-title">${escapeHtml(ev.title)}</h3>
+          <p class="past-desc">${escapeHtml(ev.description)}</p>
+        </div>
+      </article>
+    `
+    )
+    .join("");
+  initGalleries(grid);
+
+  moreBtn.hidden = past.length <= pastVisible;
+  moreBtn.onclick = () => {
+    pastVisible += PAST_PAGE_SIZE;
+    renderPastEvents(events);
+  };
+}
+
 /* Render the next event. It stays visible until its end time. */
 let countdownTimer;
 
@@ -140,24 +235,11 @@ function renderUpcomingEvent(events) {
   const isBookedOut = status.toLowerCase() === "fully booked";
   const ctaText = isBookedOut ? "Join Waitlist on WhatsApp" : "Book on WhatsApp";
   const message = `Hi Poyivaraam, I would like to book ${ev.title} at ${ev.location}!`;
-  const poster = String(ev.poster || "").replace(/^\//, "");
+  const gallery = renderGallery(ev);
 
   container.innerHTML = `
     <article class="upcoming-card">
-      ${
-        poster
-          ? `
-      <div class="upcoming-posters">
-        <img
-          src="${escapeHtml(encodeURI(poster))}"
-          alt="${escapeHtml(`${ev.title} event poster`)}"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      `
-          : ""
-      }
+      ${gallery ? `<div class="upcoming-posters">${gallery}</div>` : ""}
       <div class="upcoming-body">
         <div class="upcoming-top-row">
           <div class="upcoming-meta">
@@ -192,8 +274,12 @@ function renderUpcomingEvent(events) {
         </div>
         <div class="upcoming-footer">
           <div class="upcoming-price">
-            <span class="price-value">${escapeHtml(ev.price)}</span>
-            <span class="price-note">per person</span>
+            ${
+              ev.price
+                ? `<span class="price-value">${escapeHtml(ev.price)}</span>
+            <span class="price-note">per person</span>`
+                : ""
+            }
           </div>
           <a
             href="https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}"
@@ -208,11 +294,14 @@ function renderUpcomingEvent(events) {
     </article>
   `;
 
+  initGalleries(container);
+
   countdownTimer = setInterval(() => {
     const next = getCountdownParts(ev.startTime);
     // Redraw when the event starts, and again when it ends
     if (Date.now() >= ev.endTime || (countdown && !next)) {
       renderUpcomingEvent(events);
+      renderPastEvents(events);
       return;
     }
     const cdEl = document.getElementById("event-countdown");
@@ -228,7 +317,9 @@ async function loadEvents() {
     const response = await fetch("events.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    renderUpcomingEvent(data.events || []);
+    const events = data.events || [];
+    renderUpcomingEvent(events);
+    renderPastEvents(events);
   } catch (error) {
     console.error("Could not load events.json", error);
     renderUpcomingEvent([]);

@@ -19,10 +19,10 @@ Official website for **Poyivaraam** (`@poyivaraam.com_` · CR NO: 1609915) — a
 
 1. Open [app.pagescms.org](https://app.pagescms.org), sign in and choose this project.
 2. Open **Events**, then add an event or edit an existing one.
-3. Fill in the fields and upload the poster (portrait, 4:5 works best). Times are Oman time.
+3. Fill in the fields and upload one or more posters (portrait, 4:5 works best). Two or more show as a swipeable carousel. Times are Oman time.
 4. Press **Save**. The site updates after GitHub Pages rebuilds, usually within a few minutes.
 
-The site shows one event: the earliest one that has not ended yet. When it ends, the next one appears by itself. With no upcoming event, visitors see a "Get Notified on WhatsApp" message.
+The site shows one event: the earliest one that has not ended yet. When it ends, it moves to **Past Events** and the next one appears by itself. Do not delete old events. With no upcoming event, visitors see a "Get Notified on WhatsApp" message.
 
 ### First-time setup (repository owner, once)
 

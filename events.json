@@ -7,7 +7,6 @@
       "location": "Barka Sawadi, Oman",
       "price": "10 OMR",
       "status": "Open",
-      "poster": "assets/events/new-year-night-poster.webp",
       "description": "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together.",
       "inclusions": [
         "Music Night",
@@ -17,6 +16,90 @@
         "Surprise Gifts",
         "Refreshments Areas",
         "Campfire"
+      ],
+      "images": [
+        "assets/events/new-year-night-poster.webp"
+      ]
+    },
+    {
+      "title": "Strangers One Day Meet-up",
+      "start": "2026-12-26T15:00",
+      "end": "2026-12-26T21:00",
+      "location": "Ghubra Lake Park",
+      "price": "",
+      "status": "Open",
+      "images": [
+        "assets/events/ghubra-meetup.webp"
+      ],
+      "description": "A day full of friendship, fun, music and memories by the lake.",
+      "inclusions": [
+        "Tea & Snacks",
+        "Music",
+        "Games & Fun Games"
+      ]
+    },
+    {
+      "title": "Strangers Camp – Bioluminescence Special",
+      "start": "2026-11-27T16:00",
+      "end": "2026-11-28T10:00",
+      "location": "Qantab Private Beach",
+      "price": "30 OMR adult · 15 OMR child",
+      "status": "Open",
+      "images": [
+        "assets/events/qantab-bioluminescence.webp"
+      ],
+      "description": "Glowing waves, starry skies, campfire moments and new friends on the beach.",
+      "inclusions": [
+        "Breakfast",
+        "Dinner",
+        "Transportation",
+        "Stay",
+        "Music",
+        "Games"
+      ]
+    },
+    {
+      "title": "Desert Strangers Camp",
+      "start": "2026-11-13T14:00",
+      "end": "2026-11-14T10:00",
+      "location": "Bidiya",
+      "price": "30 OMR adult · 15 OMR child",
+      "status": "Open",
+      "images": [
+        "assets/events/desert-camp-bidiya-1.webp",
+        "assets/events/desert-camp-bidiya-2.webp"
+      ],
+      "description": "Golden dunes, soulful music, dinner under the stars and a desert sunrise.",
+      "inclusions": [
+        "Breakfast",
+        "Dinner",
+        "Tea & Snacks",
+        "Transportation",
+        "Stay",
+        "Music",
+        "Games"
+      ]
+    },
+    {
+      "title": "Jebel Akhdar She Camp",
+      "start": "2026-10-23T08:00",
+      "end": "2026-10-24T12:00",
+      "location": "Jebel Akhdar",
+      "price": "30 OMR adult · 10 OMR child",
+      "status": "Open",
+      "images": [
+        "assets/events/jebel-akhdar-she-camp.webp"
+      ],
+      "description": "A women's mountain camp with a tour of Jebel Akhdar, music, games and new friendships.",
+      "inclusions": [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Tea & Snacks",
+        "Transportation",
+        "Stay",
+        "Music",
+        "Games"
       ]
     }
   ]

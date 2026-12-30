@@ -28,13 +28,13 @@ content:
             required: true
             options: { time: true, format: "yyyy-MM-dd'T'HH:mm" }
           - { name: location, label: Location, type: string, required: true }
-          - { name: price, label: "Price per person (e.g. 10 OMR)", type: string, required: true }
+          - { name: price, label: "Price per person (e.g. 10 OMR)", type: string }
           - name: status
             label: Booking status
             type: select
             required: true
             default: Open
             options: { values: [Open, Almost Full, Fully Booked] }
-          - { name: poster, label: Poster, type: image }
+          - { name: images, label: "Posters and photos (first one shows first)", type: image, list: true }
           - { name: description, label: Description, type: text }
           - { name: inclusions, label: "What's included", type: string, list: true }

@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -79,6 +79,7 @@
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#what-we-do" class="nav-link">What We Do</a>
         <a href="#upcoming" class="nav-link">Upcoming Event</a>
+        <a href="#past-events" class="nav-link" hidden>Past Events</a>
         <a href="#instagram" class="nav-link">Community Moments</a>
       </nav>
 
@@ -102,6 +103,7 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#what-we-do" class="mobile-nav-link">What We Do</a>
       <a href="#upcoming" class="mobile-nav-link">Upcoming Event</a>
+      <a href="#past-events" class="mobile-nav-link" hidden>Past Events</a>
       <a href="#instagram" class="mobile-nav-link">Community Moments</a>
       <a
         href="https://api.whatsapp.com/send?phone=96871284722&text=Hi%20Poyivaraam%2C%20I%20would%20like%20to%20join%20an%20upcoming%20event!"
@@ -203,6 +205,19 @@
         </div>
 
         <div id="upcoming-event-container"></div>
+      </div>
+    </section>
+
+    <!-- Past Events -->
+    <section class="section section-past" id="past-events" hidden>
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Past Events</p>
+          <h2 class="section-title">Where we&apos;ve been</h2>
+        </div>
+
+        <div class="past-grid" id="past-events-grid"></div>
+        <button type="button" class="btn btn-secondary past-more" id="past-events-more" hidden>Show more</button>
       </div>
     </section>
 
@@ -322,6 +337,6 @@
     &#8593;
   </button>
 
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
