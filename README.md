@@ -12,7 +12,7 @@ Official website for **Poyivaraam** (`@poyivaraam.com_` · CR NO: 1609915) — a
 
 - **Upcoming Events**: Events from `events.json` with live countdown timer, booking status badges (`Open`, `Almost Full`, `Fully Booked`), automatic expiry after the end time, empty-state fallback, and direct `api.whatsapp.com/send` booking links.
 - **Community Moments**: Custom-designed WebP Instagram cards (`INSTAGRAM_POSTS` in `script.js`) linked directly to `@poyivaraam.com_` posts without heavy third-party embed scripts.
-- **SEO & Social Sharing**: Complete favicon set (`favicon.ico`, `favicon.svg`, `16x16`, `32x32`, `apple-touch-icon.png`), Open Graph & Twitter/X cards (`assets/og-image.jpg` 1200×630), `Organization` JSON-LD, `robots.txt`, `sitemap.xml`, and custom `404.html`.
+- **SEO & Social Sharing**: Complete favicon set (`favicon.ico`, `favicon.svg`, `16x16`, `32x32`, `apple-touch-icon.png`), Open Graph & Twitter/X cards (`assets/og-oman.jpg` 1200×630), `Organization` JSON-LD, `robots.txt`, `sitemap.xml`, and custom `404.html`.
 - **Performance & Accessibility**: WebP assets, `fetchpriority="high"` hero image, lazy-loaded below-the-fold images with explicit dimensions, reduced-motion support, keyboard navigation, and a scroll-to-top button.
 
 ## Adding or Changing Events (no code)
@@ -49,7 +49,7 @@ Edit `INSTAGRAM_POSTS` at the top of `script.js`: `url`, `thumb` (WebP in `asset
 ├── robots.txt          # Search engine crawl rules
 ├── sitemap.xml         # Sitemap for GitHub Pages
 ├── favicon.*           # Multi-size ico, svg, png & apple-touch-icon
-└── assets/             # Photos, logo, og-image.jpg; event posters in assets/events/
+└── assets/             # Photos, logo, og-oman.jpg; event posters in assets/events/
 ```
 
 ## Local Preview
