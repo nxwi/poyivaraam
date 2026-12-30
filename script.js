@@ -205,7 +205,48 @@ function renderPastEvents(events) {
   };
 }
 
-/* Render the next event. It stays visible until its end time. */
+function getBookingUrl(ev) {
+  const message = `Hi Poyivaraam, I would like to book ${ev.title} at ${ev.location}!`;
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+}
+
+function getCtaText(ev) {
+  return String(ev.status).toLowerCase() === "fully booked" ? "Join Waitlist on WhatsApp" : "Book on WhatsApp";
+}
+
+/* Smaller cards for the events after the next one */
+function renderLaterEvents(later) {
+  if (later.length === 0) return "";
+
+  const cards = later
+    .map((ev) => {
+      const status = ev.status || "Open";
+      return `
+      <article class="past-card later-card">
+        ${renderGallery(ev)}
+        <div class="past-body later-body">
+          <span class="event-status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span>
+          <p class="past-meta">${formatDate(ev.startTime)} · ${escapeHtml(ev.location)}</p>
+          <h3 class="past-title">${escapeHtml(ev.title)}</h3>
+          <p class="past-desc">${escapeHtml(ev.description)}</p>
+          <div class="later-footer">
+            ${ev.price ? `<p class="later-price">${escapeHtml(ev.price)} <span>per person</span></p>` : ""}
+            <a href="${getBookingUrl(ev)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${getCtaText(ev)}</a>
+          </div>
+        </div>
+      </article>
+    `;
+    })
+    .join("");
+
+  return `
+    <h3 class="later-heading">More coming up</h3>
+    <div class="past-grid later-grid">${cards}</div>
+  `;
+}
+
+/* The next event gets the large card, any others are listed below it.
+   Each stays visible until its end time. */
 let countdownTimer;
 
 function renderUpcomingEvent(events) {
@@ -216,6 +257,9 @@ function renderUpcomingEvent(events) {
   const now = Date.now();
   const timed = events.map((ev) => ({ ...ev, startTime: toTime(ev.start), endTime: toTime(ev.end) }));
   const upcoming = timed.filter((ev) => ev.endTime > now).sort((a, b) => a.startTime - b.startTime);
+
+  const heading = document.getElementById("upcoming-heading");
+  if (heading) heading.textContent = upcoming.length > 1 ? "Join our next gatherings" : "Join our next gathering";
 
   if (upcoming.length === 0) {
     container.innerHTML = `
@@ -251,9 +295,6 @@ function renderUpcomingEvent(events) {
   const ev = upcoming[0];
   const countdown = getCountdownParts(ev.startTime);
   const status = ev.status || "Open";
-  const isBookedOut = status.toLowerCase() === "fully booked";
-  const ctaText = isBookedOut ? "Join Waitlist on WhatsApp" : "Book on WhatsApp";
-  const message = `Hi Poyivaraam, I would like to book ${ev.title} at ${ev.location}!`;
   const gallery = renderGallery(ev);
 
   container.innerHTML = `
@@ -301,24 +342,25 @@ function renderUpcomingEvent(events) {
             }
           </div>
           <a
-            href="https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}"
+            href="${getBookingUrl(ev)}"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary"
           >
-            ${ctaText}
+            ${getCtaText(ev)}
           </a>
         </div>
       </div>
     </article>
+    ${renderLaterEvents(upcoming.slice(1))}
   `;
 
   initGalleries(container);
 
   countdownTimer = setInterval(() => {
     const next = getCountdownParts(ev.startTime);
-    // Redraw when the event starts, and again when it ends
-    if (Date.now() >= ev.endTime || (countdown && !next)) {
+    // Redraw when the next event starts, and when any listed event ends
+    if (upcoming.some((item) => Date.now() >= item.endTime) || (countdown && !next)) {
       renderUpcomingEvent(events);
       renderPastEvents(events);
       return;

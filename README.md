@@ -22,7 +22,7 @@ Official website for **Poyivaraam** (`@poyivaraam.com_` · CR NO: 1609915) — a
 3. Fill in the fields and upload one or more posters (portrait, 4:5 works best). Two or more show as a swipeable carousel. Times are Oman time.
 4. Press **Save**. The site updates after GitHub Pages rebuilds, usually within a few minutes.
 
-The site shows one event: the earliest one that has not ended yet. When it ends, it moves to **Past Events** and the next one appears by itself. Do not delete old events. With no upcoming event, visitors see a "Get Notified on WhatsApp" message.
+Every event that has not ended is shown: the earliest as a large card with a countdown, the others under **More coming up**. When one ends, it moves to **Past Events** by itself. Do not delete old events. With no upcoming event, visitors see a "Get Notified on WhatsApp" message.
 
 ### First-time setup (repository owner, once)
 
