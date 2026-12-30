@@ -7,27 +7,25 @@
       "location": "Barka Sawadi, Oman",
       "price": "10 OMR",
       "status": "Open",
+      "images": [
+        "assets/events/new-year-night-poster.webp"
+      ],
       "description": "A night full of music, laughter, friendship & unforgettable memories! Come as strangers, celebrate as friends, and welcome 2027 together.",
       "inclusions": [
         "Music Night",
         "Delicious Dinner",
         "Fun Games",
         "Pool Activities",
-        "Surprise Programs",
-        "Gifts",
-        "Refreshment Areas",
+        "Surprise Gifts",
+        "Refreshments Areas",
         "Campfire"
-      ],
-      "images": [
-        "assets/events/new-year-night-poster.webp"
       ]
     },
     {
       "title": "Strangers One Day Meet-up",
       "start": "2026-12-26T15:00",
-      "end": "2026-12-26T21:00",
+      "end": "2027-12-26T21:00",
       "location": "Ghubra Lake Park",
-      "price": "",
       "status": "Open",
       "images": [
         "assets/events/ghubra-meetup.webp"
