@@ -5,6 +5,15 @@ media:
   extensions: [jpg, jpeg, png, webp]
 
 content:
+  - name: stats
+    label: Instagram counts
+    type: file
+    path: stats.json
+    format: json
+    fields:
+      - { name: posts, label: Posts, type: string, required: true }
+      - { name: followers, label: Followers, type: string, required: true }
+
   - name: events
     label: Events
     type: file

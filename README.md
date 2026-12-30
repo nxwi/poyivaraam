@@ -29,6 +29,18 @@ Every event that has not ended is shown: the earliest as a large card with a cou
 1. Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and give it access to this repository only.
 2. Open the project, go to **Collaborators**, choose **Invite collaborator** and enter the client's email. They do not need a GitHub account.
 
+## Instagram Post and Follower Counts
+
+The counts come from `stats.json`. Until the automatic update is set up, edit them in Pages CMS under **Instagram counts**.
+
+### Automatic daily update (once)
+
+1. The Instagram account must be a **Business** or **Creator** account.
+2. At [developers.facebook.com](https://developers.facebook.com), create an app with the **Instagram API with Instagram Login** product, add the account, and generate its access token.
+3. In this repository, open **Settings > Secrets and variables > Actions** and add `INSTAGRAM_TOKEN` with that token.
+4. Add a second secret, `SECRETS_PAT`: a GitHub fine-grained token for this repository only, with **Secrets: Read and write**. It saves the renewed Instagram token, which otherwise expires after 60 days. When this GitHub token expires, replace it.
+5. Open **Actions > Update Instagram counts > Run workflow** to test it.
+
 ## Updating Instagram Cards
 
 Edit `INSTAGRAM_POSTS` at the top of `script.js`: `url`, `thumb` (WebP in `assets/`), `width`, `height`, `title`, `meta` and `alt`.

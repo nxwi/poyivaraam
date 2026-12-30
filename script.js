@@ -444,13 +444,28 @@ function renderInstagramPosts() {
       >
         <img src="assets/logo.webp" alt="Poyivaraam logo" class="ig-more-avatar" width="64" height="64" loading="lazy" decoding="async" />
         <span class="ig-more-handle">@poyivaraam.com_</span>
-        <h3 class="ig-more-title">Explore all 182+ posts &amp; reels</h3>
+        <h3 class="ig-more-title">Explore all <span data-stat="posts">182+</span> posts &amp; reels</h3>
         <p class="ig-more-desc">
           See highlights from 14th Camp, She Camp, Onam, Salalah trips, and upcoming announcements.
         </p>
         <span class="btn btn-primary btn-sm">Open Instagram &rarr;</span>
       </a>
     `;
+}
+
+/* Instagram counts come from stats.json. The numbers in the HTML are the fallback. */
+async function loadStats() {
+  try {
+    const response = await fetch("stats.json", { cache: "no-cache" });
+    if (!response.ok) return;
+    const stats = await response.json();
+    document.querySelectorAll("[data-stat]").forEach((el) => {
+      const value = stats[el.dataset.stat];
+      if (value) el.textContent = value;
+    });
+  } catch (error) {
+    console.error("Could not load stats.json", error);
+  }
 }
 
 /* Mobile Menu */
@@ -529,4 +544,5 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 loadEvents();
 initLightbox();
 renderInstagramPosts();
+loadStats();
 initRevealAnimations();

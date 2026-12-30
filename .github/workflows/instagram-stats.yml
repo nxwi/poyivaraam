@@ -1,0 +1,51 @@
+name: Update Instagram counts
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # daily, 6:17 AM Oman time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: instagram-stats
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read counts from Instagram
+        run: node scripts/update-instagram-stats.mjs
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+
+      - name: Save the renewed token
+        if: env.NEW_INSTAGRAM_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Add the SECRETS_PAT secret, or INSTAGRAM_TOKEN will expire."
+            exit 0
+          fi
+          printf '%s' "$NEW_INSTAGRAM_TOKEN" | gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY"
+
+      - name: Publish if the counts changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- stats.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update Instagram counts" stats.json
+          git push
+          # A push made by a workflow does not rebuild Pages by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
