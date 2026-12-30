@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -90,7 +90,7 @@
           rel="noopener noreferrer"
           class="btn btn-primary btn-sm"
         >
-          Book on WhatsApp
+          <span>Book<span class="btn-long"> on WhatsApp</span></span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
@@ -326,6 +326,11 @@
     </div>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Poster">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <img alt="" />
+  </dialog>
+
   <!-- Scroll to top -->
   <button
     type="button"
@@ -337,6 +342,6 @@
     &#8593;
   </button>
 
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

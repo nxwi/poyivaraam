@@ -99,7 +99,7 @@ function renderGallery(ev) {
   const slides = images
     .map((src, i) => {
       const label = images.length > 1 ? `${ev.title} image ${i + 1} of ${images.length}` : `${ev.title} poster`;
-      return `<img src="${escapeHtml(encodeURI(String(src).replace(/^\//, "")))}" alt="${escapeHtml(label)}" loading="lazy" decoding="async" />`;
+      return `<button type="button" class="gallery-slide" aria-label="${escapeHtml(`View ${label} full size`)}"><img src="${escapeHtml(encodeURI(String(src).replace(/^\//, "")))}" alt="${escapeHtml(label)}" loading="lazy" decoding="async" /></button>`;
     })
     .join("");
 
@@ -107,7 +107,7 @@ function renderGallery(ev) {
 
   return `
     <div class="gallery">
-      <div class="gallery-track" tabindex="0" aria-label="${escapeHtml(ev.title)} images">${slides}</div>
+      <div class="gallery-track">${slides}</div>
       <button type="button" class="gallery-btn gallery-prev" aria-label="Previous image" disabled>&#8249;</button>
       <button type="button" class="gallery-btn gallery-next" aria-label="Next image">&#8250;</button>
       <div class="gallery-dots" aria-hidden="true">
@@ -140,6 +140,25 @@ function initGalleries(root) {
       { passive: true }
     );
   });
+}
+
+/* Tap a poster to read it full size */
+function initLightbox() {
+  const dialog = document.getElementById("lightbox");
+  if (!dialog || !dialog.showModal) return;
+  const image = dialog.querySelector("img");
+
+  document.addEventListener("click", (e) => {
+    const slide = e.target.closest(".gallery-slide");
+    if (!slide) return;
+    const source = slide.querySelector("img");
+    image.src = source.src;
+    image.alt = source.alt;
+    dialog.showModal();
+  });
+
+  // Any click closes: the close button, the image or the dark surround
+  dialog.addEventListener("click", () => dialog.close());
 }
 
 /* Ended events move here by themselves, newest first */
@@ -320,6 +339,10 @@ async function loadEvents() {
     const events = data.events || [];
     renderUpcomingEvent(events);
     renderPastEvents(events);
+    // The section starts hidden, so a direct link has to scroll once it is filled
+    if (window.location.hash === "#past-events") {
+      document.getElementById("past-events").scrollIntoView();
+    }
   } catch (error) {
     console.error("Could not load events.json", error);
     renderUpcomingEvent([]);
@@ -462,5 +485,6 @@ const yearEl = document.getElementById("current-year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 loadEvents();
+initLightbox();
 renderInstagramPosts();
 initRevealAnimations();

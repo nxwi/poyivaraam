@@ -10,11 +10,11 @@
 
   --text-primary: #181615;
   --text-secondary: #5c554f;
-  --text-muted: #847c75;
+  --text-muted: #6b645e;
   --text-inverse: #faf6f0;
 
-  --accent-coral: #ff5a36;
-  --accent-coral-hover: #e04422;
+  --accent-coral: #cc3814;
+  --accent-coral-hover: #ab2e0f;
   --accent-sage: #265949;
 
   --border-subtle: rgba(24, 22, 21, 0.09);
@@ -461,11 +461,9 @@ button {
 }
 
 .gallery-track img {
-  flex: 0 0 100%;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: contain;
-  scroll-snap-align: start;
 }
 
 .gallery-btn {
@@ -514,7 +512,7 @@ button {
 }
 
 /* Past Events */
-.section-past {
+.section.section-past {
   padding-top: 0;
 }
 
@@ -938,6 +936,10 @@ button {
   gap: 2rem;
 }
 
+.cta-box .eyebrow {
+  color: #ff7a5c;
+}
+
 .cta-box .section-title {
   color: var(--text-inverse);
 }
@@ -1104,6 +1106,61 @@ button {
   }
 }
 
+/* Keep menu jumps clear of the sticky header */
+section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+#past-events {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+/* Full-size poster viewer */
+.gallery-slide {
+  flex: 0 0 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+
+.gallery-slide:focus-visible {
+  outline-offset: -3px;
+}
+
+.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 94vw;
+  max-height: 94vh;
+}
+
+.lightbox::backdrop {
+  background: rgba(24, 22, 21, 0.9);
+}
+
+.lightbox img {
+  max-width: 94vw;
+  max-height: 92vh;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-grid,
@@ -1120,7 +1177,7 @@ button {
 
 @media (max-width: 768px) {
   .main-nav,
-  .header-actions .btn {
+  .btn-long {
     display: none;
   }
 
@@ -1140,6 +1197,23 @@ button {
   .past-grid,
   .ig-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Swipeable rows keep the page short on phones */
+  .past-grid,
+  .ig-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem 1rem;
+    scroll-padding: 0 1.5rem;
+  }
+
+  .past-grid > *,
+  .ig-grid > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 
   .upcoming-body {
