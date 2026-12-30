@@ -31,15 +31,7 @@ Every event that has not ended is shown: the earliest as a large card with a cou
 
 ## Instagram Post and Follower Counts
 
-The counts come from `stats.json`. Until the automatic update is set up, edit them in Pages CMS under **Instagram counts**.
-
-### Automatic daily update (once)
-
-1. The Instagram account must be a **Business** or **Creator** account.
-2. At [developers.facebook.com](https://developers.facebook.com), create an app with the **Instagram API with Instagram Login** product, add the account, and generate its access token.
-3. In this repository, open **Settings > Secrets and variables > Actions** and add `INSTAGRAM_TOKEN` with that token.
-4. Add a second secret, `SECRETS_PAT`: a GitHub fine-grained token for this repository only, with **Secrets: Read and write**. It saves the renewed Instagram token, which otherwise expires after 60 days. When this GitHub token expires, replace it.
-5. Open **Actions > Update Instagram counts > Run workflow** to test it.
+In Pages CMS, open **Instagram counts**, type the current numbers from the Instagram profile (for example `3,100+`) and press **Save**. Once a month is plenty.
 
 ## Updating Instagram Cards
 

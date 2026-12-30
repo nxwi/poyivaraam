@@ -11,8 +11,8 @@ content:
     path: stats.json
     format: json
     fields:
-      - { name: posts, label: Posts, type: string, required: true }
-      - { name: followers, label: Followers, type: string, required: true }
+      - { name: posts, label: "Posts (e.g. 190+)", type: string, required: true }
+      - { name: followers, label: "Followers (e.g. 3,100+)", type: string, required: true }
 
   - name: events
     label: Events
