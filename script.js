@@ -15,7 +15,7 @@ const INSTAGRAM_POSTS = [
     height: 360,
     title: "14th Strangers Camp · 1st Anniversary",
     meta: "Camp & Community",
-    alt: "Poyivaraam 14th Strangers Camp and 1st Anniversary group celebration"
+    alt: "Poyivaraam logo with mountains, sunrise and a jeep on a road"
   },
   {
     url: "https://www.instagram.com/p/Dgcj38moCYw/",
@@ -24,16 +24,16 @@ const INSTAGRAM_POSTS = [
     height: 480,
     title: "Journeys beyond the destination",
     meta: "Travel · Memories",
-    alt: "Poyivaraam travelers enjoying a scenic journey together in Oman"
+    alt: "Poyivaraam travelers running across desert sand at dusk"
   },
   {
     url: "https://www.instagram.com/p/DgHhXNiI9H6/",
     thumb: "assets/ig-3.webp",
     width: 640,
     height: 480,
-    title: "Random people, real vibes",
-    meta: "Meet Strangers",
-    alt: "Strangers meeting and sharing laughs at a Poyivaraam hangout"
+    title: "Bidiya trip · Camp 17",
+    meta: "Desert · Oman",
+    alt: "Tour bus with the words Bidiya Oman, 13 November, Camp 17"
   },
   {
     url: "https://www.instagram.com/p/Df1_trLoW0k/",
@@ -51,7 +51,7 @@ const INSTAGRAM_POSTS = [
     height: 360,
     title: "Veendum Poyivaraam Family Koodal",
     meta: "Family Gathering",
-    alt: "Poyivaraam Family Koodal community gathering outdoors"
+    alt: "Poyivaraam services banner at the Family Koodal gathering"
   }
 ];
 

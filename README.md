@@ -45,6 +45,7 @@ Edit `INSTAGRAM_POSTS` at the top of `script.js`: `url`, `thumb` (WebP in `asset
 ├── styles.css          # Editorial stylesheet & responsive layout
 ├── script.js           # Event display, Instagram cards, countdown & UX scripts
 ├── events.json         # Event details (edited through Pages CMS)
+├── stats.json          # Instagram post and follower counts
 ├── .pages.yml          # Pages CMS editor form definition
 ├── robots.txt          # Search engine crawl rules
 ├── sitemap.xml         # Sitemap for GitHub Pages
