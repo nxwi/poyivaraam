@@ -100,16 +100,6 @@
         "Music",
         "Games"
       ]
-    },
-    {
-      "title": "test",
-      "start": "2026-12-24T13:26",
-      "end": "2026-12-25T13:26",
-      "location": "test",
-      "status": "Open",
-      "images": [
-        "assets/events/new-year-night-poster12.webp"
-      ]
     }
   ]
 }
