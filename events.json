@@ -58,6 +58,28 @@
       ]
     },
     {
+      "title": "Jebel Akhdar She Camp",
+      "start": "2026-10-23T08:00",
+      "end": "2026-10-24T12:00",
+      "location": "Jebel Akhdar",
+      "price": "30 OMR adult · 10 OMR child",
+      "status": "Open",
+      "images": [
+        "assets/events/jebel-akhdar-she-camp.webp"
+      ],
+      "description": "A women's mountain camp with a tour of Jebel Akhdar, music, games and new friendships.",
+      "inclusions": [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Tea & Snacks",
+        "Transportation",
+        "Stay",
+        "Music",
+        "Games"
+      ]
+    },
+    {
       "title": "Desert Strangers Camp",
       "start": "2026-11-13T14:00",
       "end": "2026-11-14T10:00",
@@ -80,25 +102,13 @@
       ]
     },
     {
-      "title": "Jebel Akhdar She Camp",
-      "start": "2026-10-23T08:00",
-      "end": "2026-10-24T12:00",
-      "location": "Jebel Akhdar",
-      "price": "30 OMR adult · 10 OMR child",
+      "title": "test",
+      "start": "2026-12-24T13:26",
+      "end": "2026-12-25T13:26",
+      "location": "test",
       "status": "Open",
       "images": [
-        "assets/events/jebel-akhdar-she-camp.webp"
-      ],
-      "description": "A women's mountain camp with a tour of Jebel Akhdar, music, games and new friendships.",
-      "inclusions": [
-        "Breakfast",
-        "Lunch",
-        "Dinner",
-        "Tea & Snacks",
-        "Transportation",
-        "Stay",
-        "Music",
-        "Games"
+        "assets/events/new-year-night-poster12.webp"
       ]
     }
   ]
